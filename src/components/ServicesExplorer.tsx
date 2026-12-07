@@ -88,7 +88,7 @@ export function ServicesExplorer({
             alt={DIVISIONS[division as DivisionKey].label}
             width={800}
             height={500}
-            className="w-full md:w-64 h-36 object-cover rounded-lg border border-slate-200 bg-[#0B1120] shrink-0"
+            className="w-full md:w-72 aspect-[16/10] object-contain rounded-lg border border-slate-200 bg-[#0B1120] shrink-0"
           />
           <div className="space-y-1.5">
             <p className="text-xs font-mono uppercase tracking-wider text-amber-700 font-semibold">
@@ -127,7 +127,7 @@ export function ServicesExplorer({
                 className="rounded-xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between hover:border-slate-400 transition-colors shadow-sm"
               >
                 <div>
-                  <div className="relative h-44 bg-[#0B1120] border-b border-slate-200 overflow-hidden">
+                  <div className="relative aspect-[16/10] bg-[#0B1120] border-b border-slate-200 overflow-hidden">
                     <Image
                       src={
                         item.imageUrl ||
@@ -137,7 +137,7 @@ export function ServicesExplorer({
                       alt={item.name}
                       width={800}
                       height={500}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                     />
                     <div className="absolute top-3 right-3">
                       <span

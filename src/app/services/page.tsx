@@ -34,7 +34,7 @@ async function ServicesContent({
   return (
     <PublicShell settings={settings}>
       <section className="py-14 border-b border-slate-200 bg-slate-50 bg-light-grid">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-enterprise">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-700 font-semibold">
             Spyder &amp; Co Portfolio
           </p>
@@ -47,7 +47,7 @@ async function ServicesContent({
         </div>
       </section>
 
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="py-12 container-enterprise bg-white">
         <ServicesExplorer items={serialized} initialDivision={division} />
       </section>
     </PublicShell>

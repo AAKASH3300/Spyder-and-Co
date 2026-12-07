@@ -19,7 +19,7 @@ async function AboutContent() {
   return (
     <PublicShell settings={settings}>
       <section className="py-16 lg:py-20 border-b border-slate-200 bg-slate-50 bg-light-grid">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-enterprise">
           <div className="max-w-3xl space-y-4">
             <span className="inline-flex items-center gap-2 rounded border border-slate-300 bg-white px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-slate-700">
               <Award className="w-3.5 h-3.5 text-amber-700" /> Corporate Profile
@@ -34,7 +34,7 @@ async function AboutContent() {
         </div>
       </section>
 
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 bg-white">
+      <section className="py-16 container-enterprise space-y-12 bg-white">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             {

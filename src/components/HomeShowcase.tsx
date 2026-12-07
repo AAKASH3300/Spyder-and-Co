@@ -29,6 +29,14 @@ import {
 } from "@/lib/constants";
 import type { CatalogItemDTO } from "@/components/admin/CatalogManager";
 
+const DIVISION_TAB_LABELS: Record<DivisionKey, string> = {
+  TRANSPORT: "Tippers",
+  EXCAVATOR: "Excavators",
+  CRUSHER: "Crusher",
+  BLOCKS: "Blocks",
+  BUS: "Spyderzlink",
+};
+
 const DIVISION_ICONS: Record<DivisionKey, React.ComponentType<{ className?: string }>> = {
   TRANSPORT: Truck,
   EXCAVATOR: Hammer,
@@ -58,7 +66,7 @@ export function HomeShowcase({
     <div className="overflow-x-hidden bg-white">
       {/* EXECUTIVE HERO SECTION */}
       <section className="bg-[#0B1120] text-white border-b border-slate-800 bg-blueprint-grid relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div className="container-enterprise py-14 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
@@ -129,7 +137,7 @@ export function HomeShowcase({
                     alt={activeMeta.label}
                     width={800}
                     height={500}
-                    className="w-full h-52 object-cover"
+                    className="w-full aspect-[16/10] object-contain"
                   />
                 </div>
 
@@ -158,7 +166,7 @@ export function HomeShowcase({
                       >
                         <Icon className="w-4 h-4" />
                         <span className="truncate max-w-full">
-                          {DIVISIONS[key].shortLabel.split(" ")[0]}
+                          {DIVISION_TAB_LABELS[key]}
                         </span>
                       </button>
                     );
@@ -172,7 +180,7 @@ export function HomeShowcase({
 
       {/* INSTITUTIONAL METRICS STRIP */}
       <section className="border-b border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="container-enterprise py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             { value: "Own Crusher", label: "Direct-from-Plant M-Sand, P-Sand & Chips" },
             { value: "210-Class", label: "Volvo, Hitachi, JS 140 & Hyundai Fleet" },
@@ -191,7 +199,7 @@ export function HomeShowcase({
 
       {/* INTERACTIVE 5-DIVISION PORTFOLIO */}
       <section className="py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-enterprise">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-700 font-semibold">
@@ -247,7 +255,7 @@ export function HomeShowcase({
                       alt={activeMeta.label}
                       width={800}
                       height={500}
-                      className="w-full h-56 object-cover"
+                      className="w-full aspect-[16/10] object-contain"
                     />
                   </div>
                   <div className="space-y-2">
@@ -353,7 +361,7 @@ export function HomeShowcase({
 
       {/* SPYDERZLINK EXECUTIVE ROUTE TIMETABLE */}
       <section className="py-20 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-enterprise">
           <div className="rounded-xl border border-slate-200 bg-slate-900 text-white overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-7 p-8 sm:p-10 space-y-5">
@@ -426,7 +434,7 @@ export function HomeShowcase({
 
       {/* FEATURED LIVE RATE SCHEDULE */}
       <section className="py-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-enterprise">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-700 font-semibold">

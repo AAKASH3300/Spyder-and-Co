@@ -17,7 +17,7 @@ export function Footer({
 
   return (
     <footer className="border-t border-slate-800 bg-slate-950 text-slate-300 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="container-enterprise py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-white text-slate-950 font-display font-extrabold text-base flex items-center justify-center">
@@ -124,7 +124,7 @@ export function Footer({
         </div>
       </div>
 
-      <div className="border-t border-slate-900 py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div className="border-t border-slate-900 py-5 container-enterprise flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <p>© 2026 Spyder &amp; Co. All rights reserved.</p>
         <p>Udumalpet • Chennai • Tamil Nadu Infrastructure &amp; Mobility</p>
       </div>

@@ -24,7 +24,7 @@ async function ContactContent({
   return (
     <PublicShell settings={settings}>
       <section className="py-14 border-b border-slate-200 bg-slate-50 bg-light-grid">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-enterprise">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-700 font-semibold">
             Dispatch &amp; Customer Desk
           </p>
@@ -37,7 +37,7 @@ async function ContactContent({
         </div>
       </section>
 
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white">
+      <section className="py-12 container-enterprise grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white">
         <div className="lg:col-span-5 space-y-5">
           <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm">
             <h2 className="font-display text-lg font-bold text-slate-950">
