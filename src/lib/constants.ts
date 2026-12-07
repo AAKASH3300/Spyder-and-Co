@@ -6,11 +6,11 @@ export type EnquiryStatus = "NEW" | "CONTACTED" | "QUOTED" | "CLOSED";
 
 export interface DivisionMeta {
   key: DivisionKey;
+  code: string;
   label: string;
   shortLabel: string;
   tagline: string;
   description: string;
-  accent: string;
   badgeClass: string;
   defaultImage: string;
   highlights: string[];
@@ -19,63 +19,63 @@ export interface DivisionMeta {
 export const DIVISIONS: Record<DivisionKey, DivisionMeta> = {
   TRANSPORT: {
     key: "TRANSPORT",
-    label: "Tipper & Heavy Transport",
-    shortLabel: "Tippers",
+    code: "DIV-01",
+    label: "Heavy Tipper & Fleet Logistics",
+    shortLabel: "Tipper Fleet",
     tagline: "Tata Prima • Ashok Leyland Captain • BharatBenz",
     description:
-      "High-capacity 6x4 & 8x4 tipper fleet engineered for bulk quarry haulage, aggregate dispatch, and infrastructure earthmoving.",
-    accent: "from-amber-500 to-orange-600",
-    badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+      "GPS-tracked 6x4 and 8x4 heavy tipper fleet engineered for bulk quarry haulage, aggregate dispatch, and infrastructure earthworks.",
+    badgeClass: "bg-slate-100 text-slate-800 border-slate-300",
     defaultImage: "/images/tipper-fleet.svg",
     highlights: ["Tata Prima", "Ashok Leyland Captain", "BharatBenz", "GPS-Tracked Fleet"],
   },
   EXCAVATOR: {
     key: "EXCAVATOR",
+    code: "DIV-02",
     label: "Excavators & Earthmoving",
     shortLabel: "Excavators",
-    tagline: "Volvo • Hitachi 210 • JS 140 • Hyundai 210",
+    tagline: "Volvo EC210 • Hitachi 210 • JCB JS 140 • Hyundai 210",
     description:
-      "Heavy crawler excavators with skilled operators for deep foundations, quarry loading, land grading, and rock breaking.",
-    accent: "from-yellow-500 to-amber-600",
-    badgeClass: "bg-yellow-500/15 text-yellow-300 border-yellow-500/30",
+      "Heavy crawler excavators deployed with certified operators for deep foundation works, quarry loading, site grading, and rock breaking.",
+    badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
     defaultImage: "/images/excavator-fleet.svg",
-    highlights: ["Volvo EC210", "Hitachi 210", "JCB JS 140", "Hyundai 210"],
+    highlights: ["Volvo EC210", "Hitachi ZAXIS 210", "JCB JS 140", "Hyundai 210"],
   },
   CRUSHER: {
     key: "CRUSHER",
-    label: "Crusher & Construction Materials",
+    code: "DIV-03",
+    label: "Stone Crusher & Aggregates",
     shortLabel: "Crusher Materials",
     tagline: "Own Crusher Unit • M-Sand • P-Sand • 20mm & 40mm Chips",
     description:
-      "Direct-from-crusher washed M-Sand, fine P-Sand, and angular granite aggregates screened for strength and consistency.",
-    accent: "from-stone-400 to-amber-500",
-    badgeClass: "bg-stone-400/15 text-stone-200 border-stone-400/30",
+      "Direct-from-crusher hydro-washed M-Sand, fine P-Sand, and precision-screened granite aggregates with weighbridge quality control.",
+    badgeClass: "bg-stone-100 text-stone-800 border-stone-300",
     defaultImage: "/images/crusher-materials.svg",
-    highlights: ["Own Crusher Plant", "Double-Washed M-Sand", "Fine P-Sand", "20mm & 40mm Chips"],
+    highlights: ["Own Crusher Plant", "IS 383 M-Sand", "Washed P-Sand", "20mm & 40mm Chips"],
   },
   BLOCKS: {
     key: "BLOCKS",
+    code: "DIV-04",
     label: "Spyder Construction Blocks",
     shortLabel: "Solid Blocks",
     tagline: "High-Density Vibro-Compacted Solid Blocks",
     description:
-      "Precision-molded 4\", 6\", and 8\" Spyder solid concrete blocks manufactured using our own crusher aggregates for maximum strength.",
-    accent: "from-orange-500 to-red-600",
-    badgeClass: "bg-orange-500/15 text-orange-300 border-orange-500/30",
+      "Precision-molded 4\", 6\", and 8\" Spyder solid concrete blocks manufactured from our own crusher sand and chips for high load strength.",
+    badgeClass: "bg-orange-50 text-orange-900 border-orange-200",
     defaultImage: "/images/solid-blocks.svg",
     highlights: ["4\" Partition Blocks", "6\" Structural Blocks", "8\" Heavy Load Blocks", "14-Day Curing"],
   },
   BUS: {
     key: "BUS",
-    label: "Spyderzlink Omni Bus",
+    code: "DIV-05",
+    label: "Spyderzlink Intercity Transit",
     shortLabel: "Spyderzlink Bus",
-    tagline: "Udumalpet ↔ Chennai Nightly Luxury Coaches",
+    tagline: "Udumalpet ↔ Chennai Nightly Executive Coaches",
     description:
-      "Seamless overnight AC Sleeper and Semi-Sleeper connectivity between Udumalpet and Chennai, plus full-coach private charters.",
-    accent: "from-cyan-400 to-blue-600",
-    badgeClass: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
+      "Punctual overnight AC Sleeper and Semi-Sleeper passenger connectivity between Udumalpet and Chennai, plus corporate and group charters.",
+    badgeClass: "bg-sky-50 text-sky-900 border-sky-200",
     defaultImage: "/images/spyderzlink-bus.svg",
-    highlights: ["Udumalpet → Chennai", "Chennai → Udumalpet", "AC Sleeper Berths", "Group Charters"],
+    highlights: ["Udumalpet → Chennai", "Chennai → Udumalpet", "AC Sleeper Coaches", "Private Charters"],
   },
 };
 
@@ -92,19 +92,19 @@ export const AVAILABILITY_META: Record<
   { label: string; dotClass: string; badgeClass: string }
 > = {
   AVAILABLE: {
-    label: "Available Now",
-    dotClass: "bg-emerald-400",
-    badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+    label: "Available",
+    dotClass: "bg-emerald-600",
+    badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
   },
   ON_REQUEST: {
     label: "On Request",
-    dotClass: "bg-amber-400",
-    badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    dotClass: "bg-amber-600",
+    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
   },
   BUSY: {
-    label: "Currently Booked",
-    dotClass: "bg-rose-400",
-    badgeClass: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+    label: "Deployed",
+    dotClass: "bg-rose-600",
+    badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
   },
 };
 

@@ -14,7 +14,6 @@ const FIELD_DEFS = [
   { key: "busDepartureUdumalpet", label: "Spyderzlink Udumalpet → Chennai Timing" },
   { key: "busDepartureChennai", label: "Spyderzlink Chennai → Udumalpet Timing" },
   { key: "busBookingUrl", label: "External Bus Booking URL (Optional)" },
-  { key: "announcementText", label: "Live Ticker Announcement" },
 ];
 
 export function SettingsManager({
@@ -48,27 +47,27 @@ export function SettingsManager({
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <h1 className="text-2xl font-bold text-white">
+        <h1 className="font-display text-2xl font-bold text-slate-950">
           Site, Contact &amp; Spyderzlink Settings
         </h1>
-        <p className="text-sm text-zinc-400">
-          Update contact numbers, crusher addresses, bus timings, and live ticker text.
+        <p className="text-sm text-slate-600">
+          Update contact numbers, crusher addresses, and bus departure timings.
         </p>
       </div>
 
       {saved && (
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300 flex items-center gap-2">
-          <Check className="w-4 h-4" /> Settings updated across the live site!
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 flex items-center gap-2">
+          <Check className="w-4 h-4" /> Settings updated across the live site.
         </div>
       )}
 
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 space-y-4"
+        className="rounded-xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm"
       >
         {FIELD_DEFS.map((field) => (
           <div key={field.key}>
-            <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
               {field.label}
             </label>
             <input
@@ -80,7 +79,7 @@ export function SettingsManager({
                   [field.key]: e.target.value,
                 }))
               }
-              className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+              className="w-full rounded-lg bg-white border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-slate-900"
             />
           </div>
         ))}
@@ -89,10 +88,10 @@ export function SettingsManager({
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold px-5 py-2.5 text-sm transition-colors cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold px-5 py-2.5 text-sm transition-colors cursor-pointer disabled:opacity-60"
           >
             <Save className="w-4 h-4" />
-            {saving ? "Saving..." : "Save Site Settings"}
+            {saving ? "Saving..." : "Save Settings"}
           </button>
         </div>
       </form>

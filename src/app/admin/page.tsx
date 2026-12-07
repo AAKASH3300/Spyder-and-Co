@@ -7,7 +7,7 @@ import {
   CheckCircle2,
   ArrowUpRight,
   Truck,
-  Sparkles,
+  Plus,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getAdminSession } from "@/lib/auth";
@@ -38,114 +38,116 @@ async function AdminOverviewContent() {
       <div className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-white">
+            <h1 className="font-display text-2xl font-bold text-slate-950">
               Operations Overview
             </h1>
-            <p className="text-sm text-zinc-400">
-              Control live pricing, fleet availability, crusher stock, and Spyderzlink enquiries.
+            <p className="text-sm text-slate-600">
+              Manage live pricing, fleet availability, crusher stock, and Spyderzlink enquiries.
             </p>
           </div>
           <Link
             href="/admin/products"
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold px-4 py-2.5 text-sm transition-colors self-start"
+            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2.5 text-sm transition-colors self-start"
           >
-            <Sparkles className="w-4 h-4" />
+            <Plus className="w-4 h-4" />
             Manage Catalog &amp; Pricing
           </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-            <div className="flex items-center justify-between text-zinc-400 text-xs uppercase tracking-wider">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between text-slate-500 text-xs uppercase tracking-wider font-medium">
               Total Catalog Items
-              <Package className="w-4 h-4 text-amber-400" />
+              <Package className="w-4 h-4 text-slate-700" />
             </div>
-            <p className="text-3xl font-bold text-white mt-2">
+            <p className="font-display text-3xl font-bold text-slate-950 mt-2 tabular-nums">
               {catalogItems.length}
             </p>
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               Across all 5 business divisions
             </p>
           </div>
 
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-            <div className="flex items-center justify-between text-zinc-400 text-xs uppercase tracking-wider">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between text-slate-500 text-xs uppercase tracking-wider font-medium">
               Ready / Available
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             </div>
-            <p className="text-3xl font-bold text-white mt-2">
+            <p className="font-display text-3xl font-bold text-slate-950 mt-2 tabular-nums">
               {availableCount}
             </p>
-            <p className="text-xs text-zinc-500 mt-1">
-              Shown as Available Now on site
+            <p className="text-xs text-slate-500 mt-1">
+              Active on public catalog
             </p>
           </div>
 
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-            <div className="flex items-center justify-between text-zinc-400 text-xs uppercase tracking-wider">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between text-slate-500 text-xs uppercase tracking-wider font-medium">
               New Enquiries
-              <MessageSquare className="w-4 h-4 text-cyan-400" />
+              <MessageSquare className="w-4 h-4 text-sky-700" />
             </div>
-            <p className="text-3xl font-bold text-white mt-2">
+            <p className="font-display text-3xl font-bold text-slate-950 mt-2 tabular-nums">
               {newEnquiriesCount}
             </p>
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               Out of {totalEnquiriesCount} total leads
             </p>
           </div>
 
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-            <div className="flex items-center justify-between text-zinc-400 text-xs uppercase tracking-wider">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between text-slate-500 text-xs uppercase tracking-wider font-medium">
               Business Verticals
-              <Truck className="w-4 h-4 text-amber-400" />
+              <Truck className="w-4 h-4 text-amber-700" />
             </div>
-            <p className="text-3xl font-bold text-white mt-2">5</p>
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="font-display text-3xl font-bold text-slate-950 mt-2 tabular-nums">
+              5
+            </p>
+            <p className="text-xs text-slate-500 mt-1">
               Tippers, Excavators, Crusher, Blocks, Bus
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-semibold text-white">
+              <h2 className="font-display text-base font-bold text-slate-950">
                 Recent Customer Enquiries
               </h2>
               <Link
                 href="/admin/enquiries"
-                className="text-xs text-amber-400 hover:text-amber-300 inline-flex items-center gap-1"
+                className="text-xs font-semibold text-slate-700 hover:text-slate-950 inline-flex items-center gap-1"
               >
                 View all <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
             <div className="space-y-3">
               {enquiries.length === 0 ? (
-                <p className="text-sm text-zinc-500">No enquiries yet.</p>
+                <p className="text-sm text-slate-500">No enquiries yet.</p>
               ) : (
                 enquiries.map((enq) => (
                   <div
                     key={enq.id}
-                    className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-4 flex items-start justify-between gap-4"
+                    className="rounded-lg border border-slate-200 bg-slate-50 p-4 flex items-start justify-between gap-4"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="text-sm font-semibold text-white truncate">
+                        <p className="text-sm font-semibold text-slate-950 truncate">
                           {enq.name}
                         </p>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                        <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">
                           {enq.status}
                         </span>
                       </div>
-                      <p className="text-xs text-zinc-400 mt-0.5">
+                      <p className="text-xs text-slate-600 mt-0.5">
                         {enq.phone} • {enq.itemName || enq.division}
                       </p>
-                      <p className="text-xs text-zinc-500 mt-1 line-clamp-1">
+                      <p className="text-xs text-slate-500 mt-1 line-clamp-1">
                         {enq.message}
                       </p>
                     </div>
                     {enq.estimatedTotal && (
-                      <span className="text-xs font-semibold text-emerald-400 whitespace-nowrap">
+                      <span className="text-xs font-bold text-slate-950 whitespace-nowrap tabular-nums">
                         ~{formatINR(enq.estimatedTotal)}
                       </span>
                     )}
@@ -155,14 +157,14 @@ async function AdminOverviewContent() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-semibold text-white">
-                Featured Pricing Snapshot
+              <h2 className="font-display text-base font-bold text-slate-950">
+                Featured Rate Snapshot
               </h2>
               <Link
                 href="/admin/products"
-                className="text-xs text-amber-400 hover:text-amber-300 inline-flex items-center gap-1"
+                className="text-xs font-semibold text-slate-700 hover:text-slate-950 inline-flex items-center gap-1"
               >
                 Edit prices <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
@@ -176,21 +178,21 @@ async function AdminOverviewContent() {
                   return (
                     <div
                       key={item.id}
-                      className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 px-4 py-3 flex items-center justify-between gap-3"
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-white truncate">
+                        <p className="text-sm font-semibold text-slate-950 truncate">
                           {item.name}
                         </p>
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-xs text-slate-500">
                           {div?.shortLabel || item.division}
                         </p>
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="text-sm font-bold text-amber-400">
+                        <p className="text-sm font-bold text-slate-950 tabular-nums">
                           {formatINR(item.price)}
                         </p>
-                        <p className="text-[11px] text-zinc-500">{item.unit}</p>
+                        <p className="text-[11px] text-slate-500">{item.unit}</p>
                       </div>
                     </div>
                   );
@@ -207,7 +209,7 @@ export default function AdminDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-zinc-950 text-zinc-400 flex items-center justify-center">
+        <div className="min-h-screen bg-slate-50 text-slate-500 flex items-center justify-center">
           Loading Spyder Admin Console...
         </div>
       }

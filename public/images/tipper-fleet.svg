@@ -1,34 +1,29 @@
 <svg viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#18181B"/>
-      <stop offset="1" stop-color="#09090B"/>
-    </linearGradient>
-    <linearGradient id="amberGlow" x1="120" y1="80" x2="680" y2="420" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F59E0B" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#EA580C" stop-opacity="0.05"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="500" fill="url(#bg)"/>
-  <circle cx="610" cy="120" r="210" fill="url(#amberGlow)"/>
-  <path d="M0 390H800" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="2"/>
-  <path d="M0 420H800" stroke="#27272A" stroke-width="1" stroke-dasharray="10 10"/>
-  <!-- Dump bed -->
-  <path d="M130 220L465 185L495 310H150L130 220Z" fill="#27272A" stroke="#F59E0B" stroke-width="4"/>
-  <path d="M160 225L455 196L470 295H175L160 225Z" fill="#3F3F46" fill-opacity="0.5"/>
-  <path d="M220 218L235 300M300 210L315 300M380 202L395 300" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="3"/>
-  <!-- Cab -->
-  <path d="M505 215H625L665 275V340H505V215Z" fill="#F59E0B"/>
-  <path d="M525 232H612L642 275H525V232Z" fill="#09090B" fill-opacity="0.85"/>
-  <!-- Chassis -->
-  <rect x="135" y="312" width="530" height="32" rx="6" fill="#18181B" stroke="#52525B" stroke-width="2"/>
-  <!-- Wheels -->
-  <circle cx="220" cy="365" r="42" fill="#09090B" stroke="#F59E0B" stroke-width="5"/>
-  <circle cx="220" cy="365" r="18" fill="#27272A"/>
-  <circle cx="325" cy="365" r="42" fill="#09090B" stroke="#F59E0B" stroke-width="5"/>
-  <circle cx="325" cy="365" r="18" fill="#27272A"/>
-  <circle cx="585" cy="365" r="42" fill="#09090B" stroke="#F59E0B" stroke-width="5"/>
-  <circle cx="585" cy="365" r="18" fill="#27272A"/>
-  <text x="56" y="72" fill="#F59E0B" font-family="monospace" font-size="18" letter-spacing="4">SPYDER HEAVY TRANSPORT // 6X4 &amp; 8X4 TIPPERS</text>
-  <text x="56" y="102" fill="#A1A1AA" font-family="sans-serif" font-size="15">TATA PRIMA • ASHOK LEYLAND CAPTAIN • BHARATBENZ</text>
+  <rect width="800" height="500" fill="#0B1120"/>
+  <g stroke="#1E293B" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800"/>
+    <path d="M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <path d="M40 420H760" stroke="#334155" stroke-width="1.5"/>
+  <!-- Precision CAD wire-frame heavy tipper -->
+  <g stroke="#E2E8F0" stroke-width="2" stroke-linejoin="round">
+    <path d="M135 215L475 180L505 318H155L135 215Z" fill="#0F172A"/>
+    <path d="M170 222L462 192" stroke="#64748B" stroke-width="1"/>
+    <path d="M235 210L248 310M325 200L338 310M415 191L428 310" stroke="#475569" stroke-width="1.5"/>
+    <path d="M518 212H635L672 272V345H518V212Z" fill="#1E293B"/>
+    <path d="M538 228H624L652 272H538V228Z" fill="#0B1120" stroke="#94A3B8" stroke-width="1.5"/>
+    <rect x="145" y="318" width="527" height="27" stroke="#64748B"/>
+    <circle cx="225" cy="370" r="42" fill="#0B1120"/>
+    <circle cx="225" cy="370" r="20" stroke="#64748B" stroke-width="1.5"/>
+    <circle cx="332" cy="370" r="42" fill="#0B1120"/>
+    <circle cx="332" cy="370" r="20" stroke="#64748B" stroke-width="1.5"/>
+    <circle cx="595" cy="370" r="42" fill="#0B1120"/>
+    <circle cx="595" cy="370" r="20" stroke="#64748B" stroke-width="1.5"/>
+  </g>
+  <!-- Dimension Callouts -->
+  <path d="M135 148H672" stroke="#C27803" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M135 142V154M672 142V154" stroke="#C27803" stroke-width="1.5"/>
+  <text x="52" y="58" fill="#94A3B8" font-family="monospace" font-size="13" letter-spacing="3">DIV-01 // HEAVY FLEET LOGISTICS</text>
+  <text x="52" y="84" fill="#F8FAFC" font-family="sans-serif" font-weight="600" font-size="20">TATA PRIMA • ASHOK LEYLAND CAPTAIN • BHARATBENZ</text>
+  <text x="345" y="140" fill="#D97706" font-family="monospace" font-size="11">PAYLOAD 25 - 35 TONNES // 6x4 &amp; 8x4</text>
 </svg>

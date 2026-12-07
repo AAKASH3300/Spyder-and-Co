@@ -33,9 +33,9 @@ export function EnquiryForm({
   const [location, setLocation] = useState("");
   const [message, setMessage] = useState(
     initialItem
-      ? `Interested in ${initialItem}${
+      ? `Requesting quote and availability for ${initialItem}${
           initialQty ? ` (${initialQty})` : ""
-        }. Please share availability and final quote.`
+        }.`
       : ""
   );
   const [submitting, setSubmitting] = useState(false);
@@ -80,15 +80,15 @@ export function EnquiryForm({
 
   if (submitted) {
     return (
-      <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center space-y-4">
-        <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
-          <CheckCircle2 className="w-8 h-8" />
+      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-8 text-center space-y-4">
+        <div className="w-12 h-12 rounded-lg bg-emerald-600 text-white flex items-center justify-center mx-auto">
+          <CheckCircle2 className="w-6 h-6" />
         </div>
-        <h2 className="font-display text-2xl font-bold text-white">
-          Enquiry Received by Spyder &amp; Co
+        <h2 className="font-display text-2xl font-bold text-slate-950">
+          Enquiry Logged with Spyder &amp; Co
         </h2>
-        <p className="text-sm text-zinc-300 max-w-md mx-auto">
-          Thank you, <strong>{name}</strong>. Our operations desk has logged your request and will contact you on <strong>{phoneInput}</strong> shortly.
+        <p className="text-sm text-slate-700 max-w-md mx-auto">
+          Thank you, <strong>{name}</strong>. Our dispatch &amp; operations team has received your request and will contact you on <strong>{phoneInput}</strong>.
         </p>
         <button
           onClick={() => {
@@ -97,9 +97,9 @@ export function EnquiryForm({
             setPhoneInput("");
             setMessage("");
           }}
-          className="rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold px-5 py-2.5 text-sm cursor-pointer"
+          className="rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold px-5 py-2.5 text-sm cursor-pointer"
         >
-          Send Another Enquiry
+          Submit Another Request
         </button>
       </div>
     );
@@ -114,31 +114,34 @@ export function EnquiryForm({
     /[^\d]/g,
     ""
   )}?text=${encodeURIComponent(
-    `Hello Spyder & Co, I would like a quote for ${
+    `Hello Spyder & Co, I would like a formal quote for ${
       itemName || DIVISIONS[division as DivisionKey]?.label || "your services"
     }.`
   )}`;
 
+  const inputClass =
+    "w-full rounded-lg bg-white border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900";
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8 space-y-5"
+      className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-5"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
         <div>
-          <h2 className="font-display text-xl font-bold text-white">
-            Send Quote or Booking Enquiry
+          <h2 className="font-display text-xl font-bold text-slate-950">
+            Request for Quotation / Booking
           </h2>
-          <p className="text-xs text-zinc-400">
-            Directly routed to our Udumalpet &amp; fleet dispatch inbox.
+          <p className="text-xs text-slate-500">
+            Routed directly to our Udumalpet &amp; fleet dispatch desk.
           </p>
         </div>
         {initialEstimate && (
-          <div className="rounded-xl bg-amber-500/15 border border-amber-500/30 px-3.5 py-2 text-right">
-            <p className="text-[10px] font-mono text-amber-300 uppercase">
+          <div className="rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2 text-right">
+            <p className="text-[10px] font-mono text-slate-500 uppercase">
               Attached Estimate
             </p>
-            <p className="text-base font-bold text-amber-400">
+            <p className="text-base font-bold text-slate-950 tabular-nums">
               {formatINR(initialEstimate)}
             </p>
           </div>
@@ -146,27 +149,27 @@ export function EnquiryForm({
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
           {error}
         </div>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs text-zinc-400 mb-1.5">
-            Your Name *
+          <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            Full Name *
           </label>
           <input
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Full Name"
-            className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            placeholder="Your Name"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label className="block text-xs text-zinc-400 mb-1.5">
+          <label className="block text-xs font-medium text-slate-700 mb-1.5">
             Phone / WhatsApp *
           </label>
           <input
@@ -174,101 +177,101 @@ export function EnquiryForm({
             value={phoneInput}
             onChange={(e) => setPhoneInput(e.target.value)}
             placeholder="+91 98XXX XXXXX"
-            className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label className="block text-xs text-zinc-400 mb-1.5">
+          <label className="block text-xs font-medium text-slate-700 mb-1.5">
             Email (Optional)
           </label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@company.com"
-            className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            placeholder="name@company.com"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label className="block text-xs text-zinc-400 mb-1.5">
-            Company / Project Name (Optional)
+          <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            Company / Organization (Optional)
           </label>
           <input
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            placeholder="Builder / Contractor Name"
-            className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            placeholder="Builder / Contractor / Firm"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label className="block text-xs text-zinc-400 mb-1.5">
+          <label className="block text-xs font-medium text-slate-700 mb-1.5">
             Business Division *
           </label>
           <select
             value={division}
             onChange={(e) => setDivision(e.target.value)}
-            className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            className={inputClass}
           >
             {DIVISION_ORDER.map((key) => (
               <option key={key} value={key}>
                 {DIVISIONS[key].label}
               </option>
             ))}
-            <option value="GENERAL">General Enquiry</option>
+            <option value="GENERAL">General Corporate Enquiry</option>
           </select>
         </div>
 
         <div>
-          <label className="block text-xs text-zinc-400 mb-1.5">
+          <label className="block text-xs font-medium text-slate-700 mb-1.5">
             Item / Machine / Route
           </label>
           <input
             value={itemName}
             onChange={(e) => setItemName(e.target.value)}
-            placeholder="e.g. M-Sand, Hitachi 210, Tata Prima, Bus Seat"
-            className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            placeholder="e.g. M-Sand, Hitachi 210, Tata Prima"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label className="block text-xs text-zinc-400 mb-1.5">
+          <label className="block text-xs font-medium text-slate-700 mb-1.5">
             Quantity / Duration
           </label>
           <input
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
-            placeholder="e.g. 10 Units, 500 Blocks, 15 Days, 2 Seats"
-            className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            placeholder="e.g. 10 Units, 500 Blocks, 15 Days"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label className="block text-xs text-zinc-400 mb-1.5">
+          <label className="block text-xs font-medium text-slate-700 mb-1.5">
             {locationLabel}
           </label>
           <input
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="City / Site / Boarding Point"
-            className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            className={inputClass}
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs text-zinc-400 mb-1.5">
-          Project / Requirement Details *
+        <label className="block text-xs font-medium text-slate-700 mb-1.5">
+          Requirement Specifications *
         </label>
         <textarea
           required
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us your schedule, material grades, or travel dates..."
-          className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+          placeholder="Specify delivery timeline, material grade, fleet duration, or travel date..."
+          className={inputClass}
         />
       </div>
 
@@ -278,16 +281,16 @@ export function EnquiryForm({
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 px-4 py-2.5 text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-4 py-2.5 text-xs font-semibold transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             WhatsApp Desk
           </a>
           <a
             href={`tel:${phone.replace(/\s+/g, "")}`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 hover:border-zinc-700 bg-zinc-950 text-zinc-300 px-4 py-2.5 text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-slate-50 text-slate-800 px-4 py-2.5 text-xs font-semibold transition-colors"
           >
-            <PhoneCall className="w-4 h-4 text-amber-400" />
+            <PhoneCall className="w-4 h-4 text-amber-700" />
             {phone}
           </a>
         </div>
@@ -295,7 +298,7 @@ export function EnquiryForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-zinc-950 font-bold px-6 py-3 text-sm transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-semibold px-6 py-3 text-sm transition-colors cursor-pointer"
         >
           <Send className="w-4 h-4" />
           {submitting ? "Submitting..." : "Submit Enquiry"}

@@ -31,7 +31,7 @@ export default function AdminEnquiriesPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-zinc-950 text-zinc-400 flex items-center justify-center">
+        <div className="min-h-screen bg-slate-50 text-slate-500 flex items-center justify-center">
           Loading Enquiries...
         </div>
       }

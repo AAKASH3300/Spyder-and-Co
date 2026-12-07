@@ -37,7 +37,7 @@ export default function HomePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-zinc-950 text-amber-400 flex items-center justify-center font-mono text-sm">
+        <div className="min-h-screen bg-[#070B14] text-slate-300 flex items-center justify-center font-mono text-sm">
           Loading Spyder &amp; Co...
         </div>
       }

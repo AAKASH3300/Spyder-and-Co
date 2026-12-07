@@ -220,20 +220,23 @@ export function CatalogManager({
     }
   }
 
+  const inputClass =
+    "w-full rounded-lg bg-white border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:border-slate-900";
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="font-display text-2xl font-bold text-slate-950">
             Products, Materials &amp; Fleet Pricing
           </h1>
-          <p className="text-sm text-zinc-400">
-            Changes sync immediately to the live Pricing &amp; Services pages.
+          <p className="text-sm text-slate-600">
+            Updates publish immediately to the live Rate Card &amp; Divisions pages.
           </p>
         </div>
         <button
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold px-4 py-2.5 text-sm transition-colors cursor-pointer self-start"
+          className="inline-flex items-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2.5 text-sm transition-colors cursor-pointer self-start"
         >
           <Plus className="w-4 h-4" />
           Add New Item
@@ -241,7 +244,7 @@ export function CatalogManager({
       </div>
 
       {feedback && (
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300 flex items-center gap-2">
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 flex items-center gap-2">
           <Check className="w-4 h-4" />
           {feedback}
         </div>
@@ -251,10 +254,10 @@ export function CatalogManager({
         <div className="flex flex-wrap gap-1.5">
           <button
             onClick={() => setFilterDivision("ALL")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer border ${
               filterDivision === "ALL"
-                ? "bg-amber-500 text-zinc-950 font-semibold"
-                : "bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white"
+                ? "bg-slate-900 text-white border-slate-900"
+                : "bg-white border-slate-200 text-slate-600 hover:text-slate-950"
             }`}
           >
             All ({items.length})
@@ -263,10 +266,10 @@ export function CatalogManager({
             <button
               key={key}
               onClick={() => setFilterDivision(key)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer border ${
                 filterDivision === key
-                  ? "bg-amber-500 text-zinc-950 font-semibold"
-                  : "bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white"
+                  ? "bg-slate-900 text-white border-slate-900"
+                  : "bg-white border-slate-200 text-slate-600 hover:text-slate-950"
               }`}
             >
               {DIVISIONS[key].shortLabel}
@@ -275,22 +278,22 @@ export function CatalogManager({
         </div>
 
         <div className="relative w-full md:w-64">
-          <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search products or fleet..."
-            className="w-full rounded-xl bg-zinc-900 border border-zinc-800 pl-9 pr-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500"
+            className="w-full rounded-lg bg-white border border-slate-300 pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
           />
         </div>
       </div>
 
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 overflow-hidden">
+      <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-400 bg-zinc-950/60">
+              <tr className="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 bg-slate-50">
                 <th className="py-3.5 px-4">Item / Fleet</th>
                 <th className="py-3.5 px-4">Division</th>
                 <th className="py-3.5 px-4">Rate (₹)</th>
@@ -299,29 +302,29 @@ export function CatalogManager({
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/80 text-sm">
+            <tbody className="divide-y divide-slate-100 text-sm">
               {filtered.map((item) => {
                 const div = DIVISIONS[item.division as DivisionKey];
                 return (
                   <tr
                     key={item.id}
-                    className="hover:bg-zinc-800/30 transition-colors"
+                    className="hover:bg-slate-50 transition-colors"
                   >
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium text-white">
+                        <span className="font-semibold text-slate-950">
                           {item.name}
                         </span>
                         {item.featured && (
-                          <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400 shrink-0" />
+                          <Star className="w-3.5 h-3.5 text-amber-600 fill-amber-600 shrink-0" />
                         )}
                       </div>
-                      <p className="text-xs text-zinc-500">{item.subCategory}</p>
+                      <p className="text-xs text-slate-500">{item.subCategory}</p>
                     </td>
                     <td className="py-3.5 px-4">
                       <span
-                        className={`inline-block text-[11px] px-2.5 py-1 rounded-full border ${
-                          div?.badgeClass || "border-zinc-700 text-zinc-300"
+                        className={`inline-block text-[11px] font-medium px-2.5 py-0.5 rounded border ${
+                          div?.badgeClass || "border-slate-200 text-slate-700"
                         }`}
                       >
                         {div?.shortLabel || item.division}
@@ -333,7 +336,7 @@ export function CatalogManager({
                         onSave={(val) => handleQuickPriceUpdate(item.id, val)}
                       />
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-zinc-400">
+                    <td className="py-3.5 px-4 text-xs text-slate-600">
                       {item.unit}
                     </td>
                     <td className="py-3.5 px-4">
@@ -345,7 +348,7 @@ export function CatalogManager({
                             e.target.value as AvailabilityStatus
                           )
                         }
-                        className="rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-amber-500"
+                        className="rounded-lg bg-white border border-slate-300 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-slate-900"
                       >
                         {Object.entries(AVAILABILITY_META).map(([k, meta]) => (
                           <option key={k} value={k}>
@@ -358,14 +361,14 @@ export function CatalogManager({
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           onClick={() => openEdit(item)}
-                          className="p-2 rounded-lg border border-zinc-800 hover:border-amber-500/50 text-zinc-300 hover:text-amber-400 transition-colors cursor-pointer"
+                          className="p-2 rounded-lg border border-slate-200 hover:border-slate-900 text-slate-600 hover:text-slate-950 transition-colors cursor-pointer"
                           title="Edit"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDelete(item)}
-                          className="p-2 rounded-lg border border-zinc-800 hover:border-rose-500/50 text-zinc-400 hover:text-rose-400 transition-colors cursor-pointer"
+                          className="p-2 rounded-lg border border-slate-200 hover:border-rose-300 text-slate-500 hover:text-rose-600 transition-colors cursor-pointer"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -381,15 +384,15 @@ export function CatalogManager({
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="w-full max-w-2xl rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl my-8">
+        <div className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="w-full max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-2xl my-8">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-bold text-white">
+              <h2 className="font-display text-lg font-bold text-slate-950">
                 {form.id ? "Edit Catalog Item" : "Add New Catalog Item"}
               </h2>
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -398,19 +401,19 @@ export function CatalogManager({
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs text-zinc-400 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     Name *
                   </label>
                   <input
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                    className={inputClass}
                     placeholder="e.g. M-Sand (Manufactured Sand)"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-zinc-400 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     Division *
                   </label>
                   <select
@@ -421,7 +424,7 @@ export function CatalogManager({
                         division: e.target.value as DivisionKey,
                       })
                     }
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                    className={inputClass}
                   >
                     {DIVISION_ORDER.map((key) => (
                       <option key={key} value={key}>
@@ -431,7 +434,7 @@ export function CatalogManager({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-zinc-400 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     Sub-category
                   </label>
                   <input
@@ -439,13 +442,13 @@ export function CatalogManager({
                     onChange={(e) =>
                       setForm({ ...form, subCategory: e.target.value })
                     }
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                    className={inputClass}
                     placeholder="e.g. Crusher Sand"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-xs text-zinc-400 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Price (₹) *
                     </label>
                     <input
@@ -457,11 +460,11 @@ export function CatalogManager({
                       onChange={(e) =>
                         setForm({ ...form, price: e.target.value })
                       }
-                      className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                      className={inputClass}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-zinc-400 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Unit *
                     </label>
                     <input
@@ -471,12 +474,12 @@ export function CatalogManager({
                         setForm({ ...form, unit: e.target.value })
                       }
                       placeholder="per unit"
-                      className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                      className={inputClass}
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs text-zinc-400 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     Minimum Order
                   </label>
                   <input
@@ -485,11 +488,11 @@ export function CatalogManager({
                       setForm({ ...form, minOrder: e.target.value })
                     }
                     placeholder="e.g. 1 Unit (100 CFT)"
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-zinc-400 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     Availability
                   </label>
                   <select
@@ -500,7 +503,7 @@ export function CatalogManager({
                         availability: e.target.value as AvailabilityStatus,
                       })
                     }
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                    className={inputClass}
                   >
                     {Object.entries(AVAILABILITY_META).map(([k, meta]) => (
                       <option key={k} value={k}>
@@ -512,7 +515,21 @@ export function CatalogManager({
               </div>
 
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
+                  Image URL (Optional — uses division schematic if empty)
+                </label>
+                <input
+                  value={form.imageUrl}
+                  onChange={(e) =>
+                    setForm({ ...form, imageUrl: e.target.value })
+                  }
+                  placeholder="/images/tipper-fleet.svg or https://..."
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Description *
                 </label>
                 <textarea
@@ -522,13 +539,13 @@ export function CatalogManager({
                   onChange={(e) =>
                     setForm({ ...form, shortDesc: e.target.value })
                   }
-                  className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                  className={inputClass}
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs text-zinc-400">
+                  <label className="text-xs font-medium text-slate-700">
                     Technical Specifications
                   </label>
                   <button
@@ -542,7 +559,7 @@ export function CatalogManager({
                         ],
                       })
                     }
-                    className="text-xs text-amber-400 hover:text-amber-300 cursor-pointer"
+                    className="text-xs font-semibold text-slate-900 hover:underline cursor-pointer"
                   >
                     + Add Spec
                   </button>
@@ -558,7 +575,7 @@ export function CatalogManager({
                           setForm({ ...form, specEntries: next });
                         }}
                         placeholder="Spec label (e.g. Payload)"
-                        className="rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                        className="rounded-lg bg-white border border-slate-300 px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-slate-900"
                       />
                       <input
                         value={pair.value}
@@ -568,7 +585,7 @@ export function CatalogManager({
                           setForm({ ...form, specEntries: next });
                         }}
                         placeholder="Value (e.g. 28 Tonnes)"
-                        className="rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                        className="rounded-lg bg-white border border-slate-300 px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-slate-900"
                       />
                     </div>
                   ))}
@@ -576,30 +593,30 @@ export function CatalogManager({
               </div>
 
               <div className="flex items-center justify-between pt-2">
-                <label className="inline-flex items-center gap-2 text-sm text-zinc-300 cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.featured}
                     onChange={(e) =>
                       setForm({ ...form, featured: e.target.checked })
                     }
-                    className="rounded accent-amber-500"
+                    className="rounded accent-slate-900"
                   />
-                  Feature on Home &amp; Highlights
+                  Feature on Home Rate Schedule
                 </label>
 
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
-                    className="rounded-xl border border-zinc-700 px-4 py-2 text-sm text-zinc-300 hover:text-white cursor-pointer"
+                    className="rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold px-5 py-2 text-sm cursor-pointer disabled:opacity-60"
+                    className="rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold px-5 py-2 text-sm cursor-pointer disabled:opacity-60"
                   >
                     {saving ? "Saving..." : "Save Item"}
                   </button>
@@ -632,7 +649,7 @@ function QuickPriceInput({
           setVal(e.target.value);
           setDirty(Number(e.target.value) !== initialPrice);
         }}
-        className="w-24 rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 py-1 text-xs font-semibold text-amber-400 focus:outline-none focus:border-amber-500"
+        className="w-24 rounded-lg bg-white border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-950 tabular-nums focus:outline-none focus:border-slate-900"
       />
       {dirty ? (
         <button
@@ -640,13 +657,13 @@ function QuickPriceInput({
             onSave(Number(val));
             setDirty(false);
           }}
-          className="p-1 rounded bg-amber-500 text-zinc-950 hover:bg-amber-400 cursor-pointer"
+          className="p-1 rounded bg-slate-900 text-white hover:bg-slate-800 cursor-pointer"
           title="Save price"
         >
           <Check className="w-3.5 h-3.5" />
         </button>
       ) : (
-        <span className="text-[11px] text-zinc-500 hidden xl:inline">
+        <span className="text-[11px] text-slate-500 hidden xl:inline tabular-nums">
           {formatINR(initialPrice)}
         </span>
       )}

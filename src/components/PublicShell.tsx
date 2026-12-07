@@ -12,12 +12,9 @@ export function PublicShell({
   includePreloader?: boolean;
 }) {
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen flex flex-col bg-white text-slate-900">
       {includePreloader && <SpyderPreloader />}
-      <Navbar
-        phone={settings.phone}
-        announcement={settings.announcementText}
-      />
+      <Navbar phone={settings.phone} email={settings.email} />
       <main className="flex-1">{children}</main>
       <Footer settings={settings} />
     </div>

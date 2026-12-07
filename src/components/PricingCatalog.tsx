@@ -101,29 +101,29 @@ export function PricingCatalog({
   }
 
   return (
-    <div className="space-y-14">
-      {/* LIVE PRICING DIRECTORY */}
-      <div className="space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+      {/* LEFT 8 COLS: LIVE RATE SCHEDULE */}
+      <div className="xl:col-span-8 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-1.5">
             <button
               onClick={() => setDivision("ALL")}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+              className={`px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors border ${
                 division === "ALL"
-                  ? "bg-amber-500 text-zinc-950"
-                  : "bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white"
+                  ? "bg-slate-900 text-white border-slate-900"
+                  : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
               }`}
             >
-              All Rates ({items.length})
+              All ({items.length})
             </button>
             {DIVISION_ORDER.map((key) => (
               <button
                 key={key}
                 onClick={() => setDivision(key)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+                className={`px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors border ${
                   division === key
-                    ? "bg-amber-500 text-zinc-950"
-                    : "bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white"
+                    ? "bg-slate-900 text-white border-slate-900"
+                    : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                 }`}
               >
                 {DIVISIONS[key].shortLabel}
@@ -131,32 +131,31 @@ export function PricingCatalog({
             ))}
           </div>
 
-          <div className="relative w-full lg:w-72">
-            <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="relative w-full md:w-64">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search material, tipper, block..."
-              className="w-full rounded-xl bg-zinc-900 border border-zinc-800 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500"
+              placeholder="Filter items..."
+              className="w-full rounded-lg bg-white border border-slate-300 pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
             />
           </div>
         </div>
 
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 overflow-hidden">
+        <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-zinc-800 bg-zinc-950/70 text-[11px] uppercase tracking-wider text-zinc-400">
-                  <th className="py-3.5 px-5">Product / Service</th>
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
+                  <th className="py-3.5 px-5">Product / Asset</th>
                   <th className="py-3.5 px-4">Division</th>
-                  <th className="py-3.5 px-4">Min Order</th>
                   <th className="py-3.5 px-4">Status</th>
-                  <th className="py-3.5 px-4">Rate</th>
+                  <th className="py-3.5 px-4">Rate (INR)</th>
                   <th className="py-3.5 px-5 text-right">Estimate</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/80 text-sm">
+              <tbody className="divide-y divide-slate-100 text-sm">
                 {filtered.map((item) => {
                   const div = DIVISIONS[item.division as DivisionKey];
                   const avail =
@@ -170,29 +169,29 @@ export function PricingCatalog({
                   return (
                     <tr
                       key={item.id}
-                      className="hover:bg-zinc-800/30 transition-colors"
+                      className="hover:bg-slate-50/80 transition-colors"
                     >
                       <td className="py-4 px-5">
-                        <p className="font-semibold text-white">{item.name}</p>
-                        <p className="text-xs text-zinc-500 mt-0.5 line-clamp-1">
-                          {item.shortDesc}
+                        <p className="font-semibold text-slate-950">
+                          {item.name}
+                        </p>
+                        <p className="text-xs text-slate-500 mt-0.5">
+                          {item.minOrder ? `Min: ${item.minOrder} • ` : ""}
+                          {item.subCategory}
                         </p>
                       </td>
                       <td className="py-4 px-4">
                         <span
-                          className={`inline-block text-[11px] px-2.5 py-1 rounded-full border ${
-                            div?.badgeClass || "border-zinc-700 text-zinc-300"
+                          className={`inline-block text-[11px] font-medium px-2.5 py-0.5 rounded border ${
+                            div?.badgeClass || "border-slate-200 text-slate-700"
                           }`}
                         >
                           {div?.shortLabel || item.division}
                         </span>
                       </td>
-                      <td className="py-4 px-4 text-xs text-zinc-400">
-                        {item.minOrder || "—"}
-                      </td>
                       <td className="py-4 px-4">
                         <span
-                          className={`inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full border ${avail.badgeClass}`}
+                          className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded border ${avail.badgeClass}`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${avail.dotClass}`}
@@ -201,20 +200,20 @@ export function PricingCatalog({
                         </span>
                       </td>
                       <td className="py-4 px-4 whitespace-nowrap">
-                        <span className="text-base font-bold text-amber-400">
+                        <span className="text-base font-bold text-slate-950 tabular-nums">
                           {formatINR(item.price)}
                         </span>
-                        <span className="text-xs text-zinc-500 ml-1">
+                        <span className="text-xs text-slate-500 ml-1">
                           {item.unit}
                         </span>
                       </td>
                       <td className="py-4 px-5 text-right whitespace-nowrap">
                         <button
                           onClick={() => addToEstimate(item)}
-                          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
+                          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors border ${
                             inCart
-                              ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                              : "bg-zinc-800 hover:bg-amber-500 text-white hover:text-zinc-950"
+                              ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                              : "bg-slate-900 hover:bg-slate-800 text-white border-slate-900"
                           }`}
                         >
                           {inCart ? (
@@ -237,57 +236,58 @@ export function PricingCatalog({
         </div>
       </div>
 
-      {/* INTERACTIVE MATERIAL & FLEET COST ESTIMATOR */}
-      <div
+      {/* RIGHT 4 COLS: STICKY PROJECT COST ESTIMATOR */}
+      <aside
         id="estimator"
-        className="rounded-3xl border border-amber-500/30 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-900 p-6 sm:p-8 shadow-2xl"
+        className="xl:col-span-4 xl:sticky xl:top-28 rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm space-y-5"
       >
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-800">
+        <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-200">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-amber-500 text-zinc-950 flex items-center justify-center">
-              <Calculator className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
+              <Calculator className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <h2 className="font-display text-2xl font-bold text-white">
-                Instant Material &amp; Fleet Cost Estimator
+              <h2 className="font-display text-lg font-bold text-slate-950">
+                Project Cost Estimator
               </h2>
-              <p className="text-xs text-zinc-400">
-                Add items from the rate table above, customize quantities, and send directly for an official quote.
+              <p className="text-xs text-slate-500">
+                Configure quantities for a quote
               </p>
             </div>
           </div>
-          <div className="text-left md:text-right">
-            <p className="text-xs uppercase tracking-wider text-zinc-500">
-              Estimated Subtotal
-            </p>
-            <p className="font-display text-3xl font-bold text-amber-400">
-              {formatINR(grandTotal)}
-            </p>
-          </div>
         </div>
 
-        <div className="mt-6 space-y-3">
+        <div className="space-y-3 max-h-[380px] overflow-y-auto pr-1">
           {estimateLines.length === 0 ? (
-            <p className="text-sm text-zinc-500 py-6 text-center">
-              Click &ldquo;Add&rdquo; on any product or fleet item above to build your project estimate.
+            <p className="text-sm text-slate-500 py-8 text-center">
+              Select &ldquo;Add&rdquo; on any item in the rate schedule to calculate your estimate.
             </p>
           ) : (
             estimateLines.map(({ item, qty }) => (
               <div
                 key={item.id}
-                className="rounded-2xl border border-zinc-800 bg-zinc-950/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="rounded-lg border border-slate-200 bg-white p-3.5 space-y-2.5"
               >
-                <div>
-                  <p className="font-semibold text-white text-sm">
-                    {item.name}
-                  </p>
-                  <p className="text-xs text-zinc-500">
-                    {formatINR(item.price)} {item.unit}
-                  </p>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="font-semibold text-slate-950 text-xs">
+                      {item.name}
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      {formatINR(item.price)} {item.unit}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => updateQty(item.id, 0)}
+                    className="p-1 rounded text-slate-400 hover:text-rose-600 cursor-pointer"
+                    title="Remove"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
                 </div>
 
-                <div className="flex items-center justify-between sm:justify-end gap-4">
-                  <div className="flex items-center gap-1.5">
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                  <div className="flex items-center gap-1">
                     <button
                       onClick={() =>
                         updateQty(
@@ -295,9 +295,9 @@ export function PricingCatalog({
                           qty - (item.division === "BLOCKS" ? 50 : 1)
                         )
                       }
-                      className="w-8 h-8 rounded-lg border border-zinc-800 hover:border-zinc-700 bg-zinc-900 flex items-center justify-center text-zinc-300 cursor-pointer"
+                      className="w-7 h-7 rounded border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-700 cursor-pointer"
                     >
-                      <Minus className="w-3.5 h-3.5" />
+                      <Minus className="w-3 h-3" />
                     </button>
                     <input
                       type="number"
@@ -306,7 +306,7 @@ export function PricingCatalog({
                       onChange={(e) =>
                         updateQty(item.id, Math.max(1, Number(e.target.value) || 1))
                       }
-                      className="w-20 rounded-lg bg-zinc-900 border border-zinc-800 px-2 py-1.5 text-center text-sm font-semibold text-white focus:outline-none focus:border-amber-500"
+                      className="w-16 rounded border border-slate-200 px-1.5 py-1 text-center text-xs font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-slate-900"
                     />
                     <button
                       onClick={() =>
@@ -315,43 +315,44 @@ export function PricingCatalog({
                           qty + (item.division === "BLOCKS" ? 50 : 1)
                         )
                       }
-                      className="w-8 h-8 rounded-lg border border-zinc-800 hover:border-zinc-700 bg-zinc-900 flex items-center justify-center text-zinc-300 cursor-pointer"
+                      className="w-7 h-7 rounded border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-700 cursor-pointer"
                     >
-                      <Plus className="w-3.5 h-3.5" />
+                      <Plus className="w-3 h-3" />
                     </button>
                   </div>
-
-                  <p className="w-28 text-right font-bold text-amber-400 text-sm">
+                  <p className="font-bold text-slate-950 text-sm tabular-nums">
                     {formatINR(item.price * qty)}
                   </p>
-
-                  <button
-                    onClick={() => updateQty(item.id, 0)}
-                    className="p-2 rounded-lg text-zinc-500 hover:text-rose-400 cursor-pointer"
-                    title="Remove"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
                 </div>
               </div>
             ))
           )}
         </div>
 
-        <div className="mt-6 pt-6 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-xs text-zinc-500">
-            * Indicative base rates from our Udumalpet crusher &amp; fleet desk. Final quote confirms delivery distance &amp; GST.
-          </p>
+        <div className="pt-4 border-t border-slate-200 space-y-4">
+          <div className="flex items-baseline justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Indicative Total
+            </span>
+            <span className="font-display text-2xl font-extrabold text-slate-950 tabular-nums">
+              {formatINR(grandTotal)}
+            </span>
+          </div>
+
           <button
             onClick={proceedToEnquiry}
             disabled={estimateLines.length === 0}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-zinc-950 font-bold px-6 py-3 text-sm transition-colors cursor-pointer shrink-0"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-semibold px-5 py-3 text-sm transition-colors cursor-pointer"
           >
-            Send Estimate as Enquiry
+            Submit Estimate for Quote
             <ArrowRight className="w-4 h-4" />
           </button>
+
+          <p className="text-[11px] text-slate-500 leading-relaxed">
+            Excludes site-distance haulage adjustments &amp; applicable GST. Final formal quote issued by dispatch.
+          </p>
         </div>
-      </div>
+      </aside>
     </div>
   );
 }

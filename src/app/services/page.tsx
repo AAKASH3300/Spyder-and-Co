@@ -33,21 +33,21 @@ async function ServicesContent({
 
   return (
     <PublicShell settings={settings}>
-      <section className="py-14 border-b border-zinc-900 bg-grid-industrial">
+      <section className="py-14 border-b border-slate-200 bg-slate-50 bg-light-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-mono uppercase tracking-widest text-amber-400">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-700 font-semibold">
             Spyder &amp; Co Portfolio
           </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 mt-2">
             Products, Machinery &amp; Fleet
           </h1>
-          <p className="text-sm sm:text-base text-zinc-400 mt-3 max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-600 mt-3 max-w-2xl">
             Browse every tipper, excavator, crusher aggregate, Spyder solid block, and Spyderzlink omni bus service with live availability and technical specifications.
           </p>
         </div>
       </section>
 
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white">
         <ServicesExplorer items={serialized} initialDivision={division} />
       </section>
     </PublicShell>
@@ -62,8 +62,8 @@ export default function ServicesPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-zinc-950 text-zinc-400 flex items-center justify-center">
-          Loading Products &amp; Services...
+        <div className="min-h-screen bg-white text-slate-500 flex items-center justify-center">
+          Loading Divisions &amp; Fleet...
         </div>
       }
     >
