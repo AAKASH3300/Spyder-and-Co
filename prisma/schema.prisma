@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+}
+
+model CatalogItem {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  division     String   // TRANSPORT | EXCAVATOR | CRUSHER | BLOCKS | BUS
+  subCategory  String
+  price        Float
+  unit         String   // per unit | per ton | per hour | per trip | per block | per seat
+  minOrder     String?
+  availability String   @default("AVAILABLE") // AVAILABLE | ON_REQUEST | BUSY
+  featured     Boolean  @default(false)
+  shortDesc    String
+  specs        String   // JSON string of key-value specs
+  imageUrl     String?
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Enquiry {
+  id             String   @id @default(cuid())
+  name           String
+  phone          String
+  email          String?
+  company        String?
+  division       String   // TRANSPORT | EXCAVATOR | CRUSHER | BLOCKS | BUS | GENERAL
+  itemName       String?
+  quantity       String?
+  location       String?
+  message        String
+  estimatedTotal Float?
+  status         String   @default("NEW") // NEW | CONTACTED | QUOTED | CLOSED
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

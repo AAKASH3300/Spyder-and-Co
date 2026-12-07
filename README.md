@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Spyder & Co — Official Web Platform
 
-## Getting Started
+Flagship company website and Admin Console for **Spyder & Co**, covering:
+- **Heavy Tipper Fleet**: Tata Prima, Ashok Leyland Captain, BharatBenz, AVTR
+- **Excavators & Earthmoving**: Volvo EC210, Hitachi 210, JCB JS 140, Hyundai 210
+- **Own Crusher Unit & Construction Materials**: M-Sand, P-Sand, 20mm, 40mm & 12mm Aggregates
+- **Spyder Construction Blocks**: 4", 6", and 8" Vibro-Compacted Solid Blocks
+- **Spyderzlink Omni Bus**: Udumalpet ↔ Chennai Nightly Luxury Coaches & Charters
 
-First, run the development server:
+## Local Development
 
 ```bash
+npm install
+cp .env.example .env
+npx prisma db push
+npx prisma db seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Website: `http://localhost:3000`
+- Admin Panel: `http://localhost:3000/admin/login`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploying to Vercel or Netlify
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Import `https://github.com/AAKASH3300/Spyder-and-Co.git` into **Vercel** or **Netlify**.
+2. Set environment variables:
+   - `AUTH_SECRET` (long random string)
+   - `ADMIN_SEED_EMAIL` & `ADMIN_SEED_PASSWORD`
+   - `DATABASE_URL` (for persistent Admin CRUD & Enquiries in serverless hosting, attach a **PostgreSQL** database such as Neon / Vercel Postgres / Supabase and set `provider = "postgresql"` in `prisma/schema.prisma`, then run `npx prisma db push && npx prisma db seed`).
+3. Note: Even before connecting a live production database, public pages gracefully fall back to the default catalog & settings so preview deployments render cleanly.

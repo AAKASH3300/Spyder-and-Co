@@ -1,0 +1,21 @@
+<svg viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#09090B"/>
+  <circle cx="560" cy="140" r="220" fill="#EAB308" fill-opacity="0.14"/>
+  <path d="M0 400H800" stroke="#EAB308" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Tracks -->
+  <rect x="150" y="340" width="270" height="56" rx="28" fill="#18181B" stroke="#EAB308" stroke-width="4"/>
+  <circle cx="185" cy="368" r="18" fill="#27272A" stroke="#EAB308" stroke-width="2"/>
+  <circle cx="285" cy="368" r="18" fill="#27272A" stroke="#EAB308" stroke-width="2"/>
+  <circle cx="385" cy="368" r="18" fill="#27272A" stroke="#EAB308" stroke-width="2"/>
+  <!-- House & Cab -->
+  <path d="M165 250H370V330H165V250Z" fill="#EAB308"/>
+  <path d="M275 190H365L385 250H275V190Z" fill="#27272A" stroke="#EAB308" stroke-width="3"/>
+  <rect x="292" y="204" width="66" height="36" rx="4" fill="#09090B"/>
+  <!-- Boom & Stick & Bucket -->
+  <path d="M365 270L485 135L535 160L400 295Z" fill="#EAB308"/>
+  <path d="M510 145L615 245L585 270L490 165Z" fill="#F59E0B"/>
+  <path d="M600 250L665 280L640 335L575 315L600 250Z" fill="#27272A" stroke="#F59E0B" stroke-width="4"/>
+  <path d="M642 335L662 346M624 328L640 342M604 320L618 335" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+  <text x="56" y="72" fill="#EAB308" font-family="monospace" font-size="18" letter-spacing="4">SPYDER EARTHMOVING // HYDRAULIC EXCAVATORS</text>
+  <text x="56" y="102" fill="#A1A1AA" font-family="sans-serif" font-size="15">VOLVO • HITACHI 210 • JCB JS 140 • HYUNDAI 210</text>
+</svg>
