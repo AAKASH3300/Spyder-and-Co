@@ -11,6 +11,7 @@ async function ContactContent({
     division?: string;
     item?: string;
     qty?: string;
+    location?: string;
     estimate?: string;
   }>;
 }) {
@@ -96,6 +97,7 @@ async function ContactContent({
             initialDivision={params.division}
             initialItem={params.item}
             initialQty={params.qty}
+            initialLocation={params.location}
             initialEstimate={
               estimateNum && Number.isFinite(estimateNum)
                 ? estimateNum
@@ -117,6 +119,7 @@ export default function ContactPage({
     division?: string;
     item?: string;
     qty?: string;
+    location?: string;
     estimate?: string;
   }>;
 }) {

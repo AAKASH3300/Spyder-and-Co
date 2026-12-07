@@ -18,6 +18,11 @@ import {
   RotateCw,
   ShieldCheck,
 } from "lucide-react";
+import { TextReveal } from "@/components/motion/TextReveal";
+import { Reveal } from "@/components/motion/Reveal";
+import { FleetPartners } from "@/components/FleetPartners";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { ServingCorridor } from "@/components/ServingCorridor";
 import {
   DIVISIONS,
   DIVISION_ORDER,
@@ -80,7 +85,7 @@ export function HomeShowcase({
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.08]">
-                Integrated Infrastructure, Heavy Fleet &amp; Regional Transit.
+                <TextReveal>Integrated Infrastructure, Heavy Fleet &amp; Regional Transit.</TextReveal>
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed font-normal">
@@ -196,6 +201,9 @@ export function HomeShowcase({
           ))}
         </div>
       </section>
+
+      {/* OEM FLEET & QUALITY BENCHMARKS */}
+      <FleetPartners />
 
       {/* INTERACTIVE 5-DIVISION PORTFOLIO */}
       <section className="py-20 bg-slate-50 border-b border-slate-200">
@@ -499,7 +507,7 @@ export function HomeShowcase({
           </div>
 
           {/* Enterprise Quality & Direct Dispatch Banner */}
-          <div className="mt-14 rounded-xl border border-slate-200 bg-white p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <Reveal className="mt-14 rounded-xl border border-slate-200 bg-white p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
               <div className="w-11 h-11 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5 text-amber-400" />
@@ -519,9 +527,12 @@ export function HomeShowcase({
             >
               Contact Operations Desk <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
+
+      <FaqAccordion />
+      <ServingCorridor />
     </div>
   );
 }
