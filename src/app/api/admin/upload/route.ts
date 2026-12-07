@@ -78,6 +78,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ url: `/uploads/${filename}` }, { status: 201 });
   } catch (error) {
     console.error("Upload failed:", error);
+    const code = (error as { code?: string })?.code;
+    if (code === "EROFS" || code === "EACCES") {
+      return NextResponse.json(
+        {
+          error:
+            "Cloud filesystem is read-only. Paste an external image URL or connect Vercel Blob storage.",
+        },
+        { status: 500 }
+      );
+    }
     return NextResponse.json(
       { error: "Failed to save uploaded image." },
       { status: 500 }

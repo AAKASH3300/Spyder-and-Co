@@ -9,13 +9,15 @@ import {
 const prisma = new PrismaClient();
 
 async function main() {
-  const adminEmail = process.env.ADMIN_SEED_EMAIL ?? "admin@spyderco.in";
+  const adminEmail = (process.env.ADMIN_SEED_EMAIL ?? "admin@spyderco.in")
+    .trim()
+    .toLowerCase();
   const adminPassword = process.env.ADMIN_SEED_PASSWORD ?? "SpyderAdmin@2026";
   const passwordHash = await bcrypt.hash(adminPassword, 10);
 
   await prisma.adminUser.upsert({
     where: { email: adminEmail },
-    update: { passwordHash, name: "Spyder Admin" },
+    update: {},
     create: {
       email: adminEmail,
       name: "Spyder Admin",
@@ -27,7 +29,7 @@ async function main() {
   for (const item of DEFAULT_CATALOG_ITEMS) {
     await prisma.catalogItem.upsert({
       where: { slug: item.slug },
-      update: item,
+      update: {},
       create: item,
     });
   }
@@ -35,7 +37,7 @@ async function main() {
   for (const [key, value] of Object.entries(DEFAULT_SITE_SETTINGS)) {
     await prisma.siteSetting.upsert({
       where: { key },
-      update: { value },
+      update: {},
       create: { key, value },
     });
   }
@@ -43,7 +45,7 @@ async function main() {
   for (const project of DEFAULT_PROJECTS) {
     await prisma.projectCaseStudy.upsert({
       where: { slug: project.slug },
-      update: project,
+      update: {},
       create: project,
     });
   }
