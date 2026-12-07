@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, Bus, Mountain } from "lucide-react";
 import { getSiteSettings } from "@/lib/data";
 import { PublicShell } from "@/components/PublicShell";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { LocationMaps } from "@/components/LocationMaps";
 
 async function ContactContent({
   searchParams,
@@ -90,6 +91,8 @@ async function ContactContent({
               {settings.busDepartureChennai || "09:00 PM Daily"}
             </p>
           </div>
+
+          <LocationMaps />
         </div>
 
         <div className="lg:col-span-7">

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getCatalogItems, getSiteSettings } from "@/lib/data";
 import { PublicShell } from "@/components/PublicShell";
 import { ServicesExplorer } from "@/components/ServicesExplorer";
+import { FleetComparison } from "@/components/FleetComparison";
 
 async function ServicesContent({
   searchParams,
@@ -47,8 +48,9 @@ async function ServicesContent({
         </div>
       </section>
 
-      <section className="py-12 container-enterprise bg-white">
+      <section className="py-12 container-enterprise bg-white space-y-14">
         <ServicesExplorer items={serialized} initialDivision={division} />
+        <FleetComparison items={serialized} />
       </section>
     </PublicShell>
   );

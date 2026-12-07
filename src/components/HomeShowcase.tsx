@@ -23,6 +23,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { FleetPartners } from "@/components/FleetPartners";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ServingCorridor } from "@/components/ServingCorridor";
+import { ClientReviews } from "@/components/ClientReviews";
 import {
   DIVISIONS,
   DIVISION_ORDER,
@@ -531,6 +532,7 @@ export function HomeShowcase({
         </div>
       </section>
 
+      <ClientReviews />
       <FaqAccordion />
       <ServingCorridor />
     </div>

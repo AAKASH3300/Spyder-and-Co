@@ -26,5 +26,5 @@ npm run dev
 2. Set environment variables:
    - `AUTH_SECRET` (long random string)
    - `ADMIN_SEED_EMAIL` & `ADMIN_SEED_PASSWORD`
-   - `DATABASE_URL` (for persistent Admin CRUD & Enquiries in serverless hosting, attach a **PostgreSQL** database such as Neon / Vercel Postgres / Supabase and set `provider = "postgresql"` in `prisma/schema.prisma`, then run `npx prisma db push && npx prisma db seed`).
+   - `DATABASE_URL` (for persistent Admin CRUD & Enquiries in serverless hosting, attach a **PostgreSQL** database such as Neon / Vercel Postgres / Supabase, run `npm run db:postgres && npx prisma db push && npx prisma db seed`; switch back to local SQLite anytime with `npm run db:sqlite`).
 3. Note: Even before connecting a live production database, public pages gracefully fall back to the default catalog & settings so preview deployments render cleanly.

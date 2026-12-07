@@ -21,6 +21,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Group" },
   { href: "/services", label: "Divisions & Fleet", hasMega: true },
+  { href: "/projects", label: "Projects" },
   { href: "/pricing", label: "Rate Card & Estimator" },
   { href: "/contact", label: "Contact" },
 ];

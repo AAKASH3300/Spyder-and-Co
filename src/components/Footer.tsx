@@ -81,6 +81,11 @@ export function Footer({
               </Link>
             </li>
             <li>
+              <Link href="/projects" className="hover:text-white transition-colors">
+                Project Case Studies
+              </Link>
+            </li>
+            <li>
               <Link href="/pricing" className="hover:text-white transition-colors">
                 Live Rate Card
               </Link>

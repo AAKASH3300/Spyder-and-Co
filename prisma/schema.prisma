@@ -57,3 +57,21 @@ model SiteSetting {
   value     String
   updatedAt DateTime @updatedAt
 }
+
+model ProjectCaseStudy {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  client       String
+  location     String
+  division     String   // TRANSPORT | EXCAVATOR | CRUSHER | BLOCKS
+  duration     String
+  metricLabel  String
+  metricValue  String
+  summary      String
+  scope        String   // JSON array of deliverables
+  imageUrl     String?
+  featured     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

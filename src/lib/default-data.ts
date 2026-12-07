@@ -425,3 +425,82 @@ export const DEFAULT_SITE_SETTINGS: Record<string, string> = {
   announcementText:
     "Direct-from-Crusher M-Sand, P-Sand & Spyder Solid Blocks Dispatching Daily • Spyderzlink Udumalpet ↔ Chennai Nightly Coaches Active",
 };
+
+export const DEFAULT_PROJECTS = [
+  {
+    slug: "pollachi-highway-subbase-haulage",
+    title: "NH Corridor Sub-Base & Aggregate Supply",
+    client: "KPR Infrastructure Partners",
+    location: "Pollachi – Udumalpet Bypass",
+    division: "TRANSPORT",
+    duration: "45 Days",
+    metricLabel: "Aggregates Hauled",
+    metricValue: "4,800+ Tonnes",
+    summary:
+      "Continuous day-and-night haulage of 40mm coarse aggregates and M-Sand using Tata Prima and BharatBenz 6x4 tippers directly from our stone crusher unit.",
+    scope: JSON.stringify([
+      "6 Tata Prima & BharatBenz tippers on dedicated rotation",
+      "4,800+ tonnes of calibrated weighbridge-verified 40mm & M-Sand",
+      "Zero site downtime across 45 continuous days",
+    ]),
+    imageUrl: "/images/tipper-fleet.svg",
+    featured: true,
+  },
+  {
+    slug: "coimbatore-industrial-excavation",
+    title: "Industrial Warehouse Foundation Excavation",
+    client: "Sri Lakshmi Textile Logistics",
+    location: "Coimbatore South",
+    division: "EXCAVATOR",
+    duration: "18 Days",
+    metricLabel: "Earth & Rock Cleared",
+    metricValue: "14,500 m³",
+    summary:
+      "Heavy rock trenching, site leveling, and footing excavation using Volvo EC210 and Hitachi ZAXIS 210 crawler excavators paired with rock breakers.",
+    scope: JSON.stringify([
+      "Volvo EC210 & Hitachi 210 deployed with hydraulic rock breakers",
+      "14,500 m³ earth and hard-rock excavation completed ahead of schedule",
+      "On-site tipper spoil removal integrated",
+    ]),
+    imageUrl: "/images/excavator-fleet.svg",
+    featured: true,
+  },
+  {
+    slug: "tiruppur-commercial-crusher-supply",
+    title: "Multi-Storey Commercial Complex Materials",
+    client: "Vanguard Civil Builders",
+    location: "Tiruppur Ring Road",
+    division: "CRUSHER",
+    duration: "6 Months",
+    metricLabel: "M-Sand & 20mm Supplied",
+    metricValue: "620+ Units",
+    summary:
+      "Scheduled IS 383 Zone II washed M-Sand, P-Sand, and angular 20mm blue metal chips dispatched directly from our crusher plant for G+4 RCC slabs.",
+    scope: JSON.stringify([
+      "Hydro-washed M-Sand for M25/M30 structural concrete",
+      "Ultra-fine P-Sand for exterior & interior plastering",
+      "Calibrated weighbridge slips on every tipper load",
+    ]),
+    imageUrl: "/images/crusher-materials.svg",
+    featured: true,
+  },
+  {
+    slug: "dharapuram-residential-solid-blocks",
+    title: "32-Villa Gated Community Masonry Supply",
+    client: "Greenfield Estates",
+    location: "Dharapuram Road, Udumalpet",
+    division: "BLOCKS",
+    duration: "90 Days",
+    metricLabel: "Solid Blocks Delivered",
+    metricValue: "68,000 Blocks",
+    summary:
+      "Palletized delivery of 6-inch structural and 4-inch partition Spyder Solid Concrete Blocks engineered for fast masonry and minimal mortar wastage.",
+    scope: JSON.stringify([
+      "52,000 × 6-inch load-bearing Spyder Solid Blocks",
+      "16,000 × 4-inch partition blocks cured for 14+ days",
+      "Bundled delivery with P-Sand mortar supply",
+    ]),
+    imageUrl: "/images/solid-blocks.svg",
+    featured: true,
+  },
+];

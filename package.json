@@ -9,7 +9,9 @@
     "lint": "eslint",
     "postinstall": "prisma generate",
     "db:push": "prisma db push",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "db:postgres": "tsx scripts/switch-db.ts postgresql",
+    "db:sqlite": "tsx scripts/switch-db.ts sqlite"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

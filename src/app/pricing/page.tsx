@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getCatalogItems, getSiteSettings } from "@/lib/data";
 import { PublicShell } from "@/components/PublicShell";
 import { PricingCatalog } from "@/components/PricingCatalog";
+import { VolumeCalculator } from "@/components/VolumeCalculator";
 
 async function PricingContent({
   searchParams,
@@ -47,7 +48,8 @@ async function PricingContent({
         </div>
       </section>
 
-      <section className="py-12 container-enterprise bg-white">
+      <section className="py-12 container-enterprise bg-white space-y-12">
+        <VolumeCalculator items={serialized} />
         <PricingCatalog items={serialized} initialDivision={division} />
       </section>
     </PublicShell>

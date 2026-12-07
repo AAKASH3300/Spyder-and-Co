@@ -2,6 +2,7 @@ import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import {
   DEFAULT_CATALOG_ITEMS,
+  DEFAULT_PROJECTS,
   DEFAULT_SITE_SETTINGS,
 } from "../src/lib/default-data";
 
@@ -36,6 +37,14 @@ async function main() {
       where: { key },
       update: { value },
       create: { key, value },
+    });
+  }
+
+  for (const project of DEFAULT_PROJECTS) {
+    await prisma.projectCaseStudy.upsert({
+      where: { slug: project.slug },
+      update: project,
+      create: project,
     });
   }
 

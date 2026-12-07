@@ -9,6 +9,7 @@ import {
   X,
   Check,
   Star,
+  Upload,
 } from "lucide-react";
 import {
   DIVISIONS,
@@ -79,6 +80,8 @@ export function CatalogManager({
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadedLibrary, setUploadedLibrary] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const filtered = items.filter((item) => {
@@ -97,12 +100,26 @@ export function CatalogManager({
     setTimeout(() => setFeedback(null), 3000);
   }
 
+  async function loadMediaLibrary() {
+    try {
+      const res = await fetch("/api/admin/upload");
+      if (res.ok) {
+        const data = await res.json();
+        setUploadedLibrary(data.images ?? []);
+      }
+    } catch {
+      // Ignore network errors
+    }
+  }
+
   function openCreate() {
     setForm(EMPTY_FORM);
     setModalOpen(true);
+    loadMediaLibrary();
   }
 
   function openEdit(item: CatalogItemDTO) {
+    loadMediaLibrary();
     const parsedSpecs = parseSpecs(item.specs);
     const entries = Object.entries(parsedSpecs).map(([key, value]) => ({
       key,
@@ -516,16 +533,65 @@ export function CatalogManager({
 
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Image URL (Optional — uses division schematic if empty)
+                  Photo Upload or Image URL (Optional — uses division schematic if empty)
                 </label>
-                <input
-                  value={form.imageUrl}
-                  onChange={(e) =>
-                    setForm({ ...form, imageUrl: e.target.value })
-                  }
-                  placeholder="/images/tipper-fleet.svg or https://..."
-                  className={inputClass}
-                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    value={form.imageUrl}
+                    onChange={(e) =>
+                      setForm({ ...form, imageUrl: e.target.value })
+                    }
+                    placeholder="/images/tipper-fleet.svg or /uploads/..."
+                    className="flex-1 min-w-[200px] rounded-lg bg-white border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:border-slate-900"
+                  />
+                  <label className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-800 cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" />
+                    {uploading ? "Uploading..." : "Upload Photo"}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setUploading(true);
+                        try {
+                          const fd = new FormData();
+                          fd.append("file", file);
+                          const res = await fetch("/api/admin/upload", {
+                            method: "POST",
+                            body: fd,
+                          });
+                          const data = await res.json();
+                          if (res.ok && data.url) {
+                            setForm((prev) => ({ ...prev, imageUrl: data.url }));
+                            setUploadedLibrary((prev) => [data.url, ...prev]);
+                          }
+                        } finally {
+                          setUploading(false);
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
+                {uploadedLibrary.length > 0 && (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {uploadedLibrary.slice(0, 6).map((url) => (
+                      <button
+                        key={url}
+                        type="button"
+                        onClick={() => setForm((prev) => ({ ...prev, imageUrl: url }))}
+                        className={`text-[10px] px-2 py-1 rounded border cursor-pointer truncate max-w-[160px] ${
+                          form.imageUrl === url
+                            ? "border-slate-900 bg-slate-900 text-white"
+                            : "border-slate-200 bg-slate-50 text-slate-600"
+                        }`}
+                      >
+                        {url.replace("/uploads/", "")}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div>
