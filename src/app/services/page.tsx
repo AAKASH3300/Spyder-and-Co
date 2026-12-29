@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { getCatalogItems, getSiteSettings } from "@/lib/data";
+import { getPublicCatalog, getSiteSettings } from "@/lib/data";
 import { PublicShell } from "@/components/PublicShell";
 import { ServicesExplorer } from "@/components/ServicesExplorer";
 import { FleetComparison } from "@/components/FleetComparison";
@@ -11,7 +11,7 @@ async function ServicesContent({
 }) {
   const [{ division }, items, settings] = await Promise.all([
     searchParams,
-    getCatalogItems(),
+    getPublicCatalog(),
     getSiteSettings(),
   ]);
 
@@ -21,7 +21,6 @@ async function ServicesContent({
     name: item.name,
     division: item.division,
     subCategory: item.subCategory,
-    price: item.price,
     unit: item.unit,
     minOrder: item.minOrder,
     availability: item.availability,

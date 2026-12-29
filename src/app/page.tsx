@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import { getCatalogItems, getSiteSettings } from "@/lib/data";
+import { getPublicCatalog, getSiteSettings } from "@/lib/data";
 import { PublicShell } from "@/components/PublicShell";
 import { HomeShowcase } from "@/components/HomeShowcase";
 
 async function HomeContent() {
   const [items, settings] = await Promise.all([
-    getCatalogItems(),
+    getPublicCatalog(),
     getSiteSettings(),
   ]);
 
@@ -15,7 +15,6 @@ async function HomeContent() {
     name: item.name,
     division: item.division,
     subCategory: item.subCategory,
-    price: item.price,
     unit: item.unit,
     minOrder: item.minOrder,
     availability: item.availability,

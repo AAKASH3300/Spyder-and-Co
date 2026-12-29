@@ -42,6 +42,29 @@ async function main() {
     });
   }
 
+  // Replace the placeholder numbers shipped earlier; admin edits are kept
+  for (const [key, placeholder] of [
+    ["phone", "+91 98765 43210"],
+    ["whatsapp", "919876543210"],
+  ]) {
+    await prisma.siteSetting.updateMany({
+      where: { key, value: placeholder },
+      data: { value: DEFAULT_SITE_SETTINGS[key] },
+    });
+  }
+
+  // Swap the old line drawings for vehicle photos; uploaded photos are kept
+  for (const item of DEFAULT_CATALOG_ITEMS) {
+    if (!item.imageUrl?.startsWith("/images/fleet/")) continue;
+    await prisma.catalogItem.updateMany({
+      where: {
+        slug: item.slug,
+        OR: [{ imageUrl: null }, { imageUrl: { endsWith: ".svg" } }],
+      },
+      data: { imageUrl: item.imageUrl },
+    });
+  }
+
   for (const project of DEFAULT_PROJECTS) {
     await prisma.projectCaseStudy.upsert({
       where: { slug: project.slug },

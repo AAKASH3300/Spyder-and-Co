@@ -9,7 +9,7 @@ import {
   ArrowRight,
   ArrowLeft,
 } from "lucide-react";
-import { DIVISIONS, DIVISION_ORDER, formatINR, type DivisionKey } from "@/lib/constants";
+import { DIVISIONS, deskForDivision, DIVISION_ORDER, type DivisionKey } from "@/lib/constants";
 
 const STEPS = [
   { id: 0, code: "01", title: "Contact Details" },
@@ -22,17 +22,13 @@ export function EnquiryForm({
   initialItem = "",
   initialQty = "",
   initialLocation = "",
-  initialEstimate,
-  whatsappNumber = "919876543210",
-  phone = "+91 98765 43210",
+  settings = {},
 }: {
   initialDivision?: string;
   initialItem?: string;
   initialQty?: string;
   initialLocation?: string;
-  initialEstimate?: number;
-  whatsappNumber?: string;
-  phone?: string;
+  settings?: Record<string, string>;
 }) {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
@@ -96,7 +92,6 @@ export function EnquiryForm({
           quantity,
           location,
           message,
-          estimatedTotal: initialEstimate ?? null,
         }),
       });
       const data = await res.json();
@@ -146,10 +141,10 @@ export function EnquiryForm({
       ? "Boarding & Dropping Point (e.g. Udumalpet to Kilambakkam)"
       : "Delivery Site / Project Location";
 
-  const whatsappUrl = `https://wa.me/${whatsappNumber.replace(
-    /[^\d]/g,
-    ""
-  )}?text=${encodeURIComponent(
+  const desk = deskForDivision(settings, division);
+  const phone = desk.phone;
+
+  const whatsappUrl = `https://wa.me/${desk.whatsapp}?text=${encodeURIComponent(
     `Hello Spyder & Co, I would like a formal quote for ${
       itemName || DIVISIONS[division as DivisionKey]?.label || "your services"
     }.`
@@ -172,16 +167,6 @@ export function EnquiryForm({
             Step {step + 1} of 3 — {STEPS[step].title}
           </p>
         </div>
-        {initialEstimate && (
-          <div className="rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2 text-right">
-            <p className="text-[10px] font-mono text-slate-500 uppercase">
-              Attached Estimate
-            </p>
-            <p className="text-base font-bold text-slate-950 tabular-nums">
-              {formatINR(initialEstimate)}
-            </p>
-          </div>
-        )}
       </div>
 
       {/* Stepper Indicator */}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { INTRO_SCRIPT } from "@/lib/intro";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -29,9 +30,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-slate-900 selection:bg-slate-900 selection:text-white">
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         {children}
       </body>
     </html>

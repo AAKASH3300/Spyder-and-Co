@@ -3,16 +3,13 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Sparkles, X, Send, ArrowRight } from "lucide-react";
-import { formatINR } from "@/lib/constants";
 
 interface AdvisorRecommendation {
   id: string;
   name: string;
   division: string;
-  price: number;
   unit: string;
   suggestedQty: number;
-  subtotal: number;
   reason: string;
 }
 
@@ -30,7 +27,6 @@ export function SpyderAdvisor() {
   const [result, setResult] = useState<{
     summary: string;
     recommendations: AdvisorRecommendation[];
-    estimatedTotal: number;
   } | null>(null);
 
   async function askAdvisor(promptText: string) {
@@ -61,7 +57,6 @@ export function SpyderAdvisor() {
       division: result.recommendations[0].division,
       item: summaryItems,
       qty: `${result.recommendations.length} recommended item(s)`,
-      estimate: String(Math.round(result.estimatedTotal)),
     });
     setOpen(false);
     router.push(`/contact?${params.toString()}`);
@@ -147,9 +142,6 @@ export function SpyderAdvisor() {
                         <p className="text-xs font-bold text-slate-950">
                           {rec.name}
                         </p>
-                        <span className="text-xs font-bold text-slate-950 tabular-nums shrink-0">
-                          {formatINR(rec.subtotal)}
-                        </span>
                       </div>
                       <p className="text-[11px] text-slate-500">
                         Qty: {rec.suggestedQty} ({rec.unit}) • {rec.reason}
@@ -159,20 +151,13 @@ export function SpyderAdvisor() {
                 </div>
 
                 <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
-                  <div>
-                    <p className="text-[10px] font-mono uppercase text-slate-500">
-                      Indicative Total
-                    </p>
-                    <p className="font-display text-base font-extrabold text-slate-950 tabular-nums">
-                      {formatINR(result.estimatedTotal)}
-                    </p>
-                  </div>
+                  <p className="text-[11px] text-slate-500">Priced on request</p>
                   <button
                     type="button"
                     onClick={sendToRfq}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 cursor-pointer"
                   >
-                    Send to Quote <ArrowRight className="w-3.5 h-3.5" />
+                    Request Quote <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>

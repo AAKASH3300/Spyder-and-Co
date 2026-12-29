@@ -1,14 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCatalogItems } from "@/lib/data";
+import { getPublicCatalog } from "@/lib/data";
 
 interface RecommendedLine {
   id: string;
   name: string;
   division: string;
-  price: number;
   unit: string;
   suggestedQty: number;
-  subtotal: number;
   reason: string;
 }
 
@@ -24,7 +22,7 @@ export async function POST(request: NextRequest) {
     }
 
     const q = rawQuery.toLowerCase();
-    const items = await getCatalogItems();
+    const items = await getPublicCatalog();
     const recommendations: RecommendedLine[] = [];
 
     const pickBySlug = (slug: string, qty: number, reason: string) => {
@@ -34,10 +32,8 @@ export async function POST(request: NextRequest) {
         id: found.id,
         name: found.name,
         division: found.division,
-        price: found.price,
         unit: found.unit,
         suggestedQty: qty,
-        subtotal: found.price * qty,
         reason,
       });
     };
@@ -191,11 +187,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const estimatedTotal = recommendations.reduce(
-      (sum, r) => sum + r.subtotal,
-      0
-    );
-
     const summary =
       recommendations.length === 1
         ? `Based on your note, here is our primary recommendation from the Spyder & Co catalog:`
@@ -204,7 +195,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       summary,
       recommendations,
-      estimatedTotal,
     });
   } catch (error) {
     console.error("Advisor error:", error);

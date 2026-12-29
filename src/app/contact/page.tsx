@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Phone, Mail, MapPin, Bus, Mountain } from "lucide-react";
 import { getSiteSettings } from "@/lib/data";
+import { getDesks, telHref } from "@/lib/constants";
 import { PublicShell } from "@/components/PublicShell";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { LocationMaps } from "@/components/LocationMaps";
@@ -13,15 +14,12 @@ async function ContactContent({
     item?: string;
     qty?: string;
     location?: string;
-    estimate?: string;
   }>;
 }) {
   const [params, settings] = await Promise.all([
     searchParams,
     getSiteSettings(),
   ]);
-
-  const estimateNum = params.estimate ? Number(params.estimate) : undefined;
 
   return (
     <PublicShell settings={settings}>
@@ -46,12 +44,17 @@ async function ContactContent({
               Head Office &amp; Dispatch
             </h2>
             <div className="space-y-3 text-sm text-slate-600">
-              <p className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-amber-700 shrink-0 mt-1" />
-                <span className="font-medium text-slate-900">
-                  {settings.phone || "+91 98765 43210"}
-                </span>
-              </p>
+              {Object.values(getDesks(settings)).map((desk) => (
+                <p key={desk.label} className="flex items-start gap-3">
+                  <Phone className="w-4 h-4 text-amber-700 shrink-0 mt-1" />
+                  <span>
+                    <span className="block text-xs text-slate-500">{desk.label}</span>
+                    <a href={telHref(desk.phone)} className="font-medium text-slate-900 hover:text-amber-700">
+                      {desk.phone}
+                    </a>
+                  </span>
+                </p>
+              ))}
               <p className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-amber-700 shrink-0 mt-1" />
                 <span>{settings.email || "info@spyderco.in"}</span>
@@ -101,13 +104,7 @@ async function ContactContent({
             initialItem={params.item}
             initialQty={params.qty}
             initialLocation={params.location}
-            initialEstimate={
-              estimateNum && Number.isFinite(estimateNum)
-                ? estimateNum
-                : undefined
-            }
-            whatsappNumber={settings.whatsapp}
-            phone={settings.phone}
+            settings={settings}
           />
         </div>
       </section>
@@ -123,7 +120,6 @@ export default function ContactPage({
     item?: string;
     qty?: string;
     location?: string;
-    estimate?: string;
   }>;
 }) {
   return (

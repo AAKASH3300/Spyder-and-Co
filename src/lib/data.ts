@@ -44,7 +44,7 @@ export async function getSiteSettings(): Promise<Record<string, string>> {
   try {
     const rows = await prisma.siteSetting.findMany();
     if (rows.length > 0) {
-      const map: Record<string, string> = {};
+      const map: Record<string, string> = { ...DEFAULT_SITE_SETTINGS };
       for (const row of rows) {
         map[row.key] = row.value;
       }
@@ -76,4 +76,14 @@ export async function getProjects() {
     createdAt: new Date(0),
     updatedAt: new Date(0),
   }));
+}
+
+/** Catalogue for public pages and APIs: rates stay inside the admin console. */
+export async function getPublicCatalog(division?: string) {
+  const items = await getCatalogItems(division);
+  return items.map((item) => {
+    const publicItem: Omit<typeof item, "price"> & { price?: number } = { ...item };
+    delete publicItem.price;
+    return publicItem as Omit<typeof item, "price">;
+  });
 }

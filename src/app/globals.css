@@ -10,7 +10,10 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --font-display: var(--font-manrope);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-mono: var(--font-inter);
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
 }
 
 html {
@@ -30,16 +33,20 @@ h1, h2, h3, h4, .font-display {
 
 .bg-blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 40px 40px;
+    radial-gradient(60% 70% at 85% 10%, rgba(245, 158, 11, 0.18), transparent 70%),
+    radial-gradient(55% 65% at 5% 95%, rgba(56, 189, 248, 0.14), transparent 70%);
 }
 
 .bg-light-grid {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-image: radial-gradient(60% 90% at 90% 0%, rgba(245, 158, 11, 0.09), transparent 70%);
+}
+
+/* Shown only when the pre-paint script asks for it */
+.intro-overlay {
+  display: none;
+}
+html[data-intro="play"] .intro-overlay {
+  display: flex;
 }
 
 .container-enterprise {
@@ -128,7 +135,6 @@ h1, h2, h3, h4, .font-display {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: inline-flex;
   padding: 2px;
   border-radius: 999px;
 }

@@ -5,13 +5,12 @@ import Link from "next/link";
 import { Truck, Hammer, Check } from "lucide-react";
 import {
   AVAILABILITY_META,
-  formatINR,
   parseSpecs,
   type AvailabilityStatus,
 } from "@/lib/constants";
-import type { CatalogItemDTO } from "@/components/admin/CatalogManager";
+import type { PublicCatalogItem } from "@/components/admin/CatalogManager";
 
-export function FleetComparison({ items }: { items: CatalogItemDTO[] }) {
+export function FleetComparison({ items }: { items: PublicCatalogItem[] }) {
   const [group, setGroup] = useState<"EXCAVATOR" | "TRANSPORT">("EXCAVATOR");
 
   const candidates = items.filter((i) => i.division === group);
@@ -45,7 +44,7 @@ export function FleetComparison({ items }: { items: CatalogItemDTO[] }) {
             Side-by-Side Fleet &amp; Machinery Comparison
           </h2>
           <p className="text-xs text-slate-600 mt-1">
-            Compare operating weight, payload capacity, applications, and deployment rates before booking.
+            Compare operating weight, payload capacity, applications, and availability before requesting a quotation.
           </p>
         </div>
 
@@ -120,19 +119,6 @@ export function FleetComparison({ items }: { items: CatalogItemDTO[] }) {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 text-sm">
-            <tr>
-              <td className="py-3 px-4 text-xs font-semibold text-slate-500">
-                Base Rate
-              </td>
-              {activeItems.map((item) => (
-                <td key={item.id} className="py-3 px-4 font-bold text-slate-950 tabular-nums">
-                  {formatINR(item.price)}{" "}
-                  <span className="text-xs font-normal text-slate-500">
-                    {item.unit}
-                  </span>
-                </td>
-              ))}
-            </tr>
             <tr>
               <td className="py-3 px-4 text-xs font-semibold text-slate-500">
                 Status

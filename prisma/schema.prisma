@@ -75,3 +75,25 @@ model ProjectCaseStudy {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
+
+model Quotation {
+  id            String   @id @default(cuid())
+  number        String   @unique
+  enquiryId     String?
+  customerName  String
+  phone         String
+  email         String?
+  location      String?
+  lines         String   // JSON array of { description, qty, unit, rate }
+  distanceKm    Float    @default(0)
+  trips         Int      @default(0)
+  roundTrip     Boolean  @default(true)
+  dieselPrice   Float    @default(0)
+  mileageKmpl   Float    @default(0)
+  otherPerKm    Float    @default(0)
+  gstPercent    Float    @default(0)
+  validDays     Int      @default(7)
+  notes         String?
+  total         Float
+  createdAt     DateTime @default(now())
+}

@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Ruler, Layers, ArrowRight, Truck } from "lucide-react";
-import { formatINR } from "@/lib/constants";
-import type { CatalogItemDTO } from "@/components/admin/CatalogManager";
 
-export function VolumeCalculator({ items }: { items: CatalogItemDTO[] }) {
-  const router = useRouter();
+export function VolumeCalculator({
+  onAdd,
+}: {
+  onAdd: (lines: { slug: string; qty: number }[]) => void;
+}) {
   const [mode, setMode] = useState<"BLOCKS" | "SLAB">("BLOCKS");
 
   // Masonry wall inputs
@@ -21,13 +21,6 @@ export function VolumeCalculator({ items }: { items: CatalogItemDTO[] }) {
   const [slabWidth, setSlabWidth] = useState("25");
   const [slabDepthIn, setSlabDepthIn] = useState("5");
 
-  const msandItem = items.find((i) => i.slug === "m-sand-manufactured");
-  const psandItem = items.find((i) => i.slug === "p-sand-plastering");
-  const agg20Item = items.find((i) => i.slug === "aggregate-20mm-chips");
-  const blockItem = items.find((i) =>
-    i.slug.includes(`spyder-solid-block-${blockInch}-inch`)
-  );
-
   // Masonry calculations (400mm x 200mm block face ~ 0.861 sq.ft)
   const wallArea = Math.max(0, Number(wallLength) || 0) * Math.max(0, Number(wallHeight) || 0);
   const rawBlocks = wallArea / 0.861;
@@ -36,10 +29,6 @@ export function VolumeCalculator({ items }: { items: CatalogItemDTO[] }) {
     1,
     Math.ceil((wallArea * (Number(blockInch) / 12) * 0.25) / 100)
   );
-  const blockUnitPrice = blockItem?.price ?? (blockInch === "4" ? 34 : blockInch === "8" ? 58 : 46);
-  const psandUnitPrice = psandItem?.price ?? 4600;
-  const masonryEstimate = totalBlocks * blockUnitPrice + mortarPSandUnits * psandUnitPrice;
-
   // Slab / Footing concrete mix calculations (1:1.5:3 nominal volumetric ratio)
   const wetCft =
     Math.max(0, Number(slabLength) || 0) *
@@ -51,28 +40,18 @@ export function VolumeCalculator({ items }: { items: CatalogItemDTO[] }) {
   const msandUnits = Math.max(1, Math.ceil(msandCft / 100));
   const agg20Units = Math.max(1, Math.ceil(agg20Cft / 100));
   const tipperLoads = Math.max(1, Math.ceil((msandUnits + agg20Units) / 4));
-  const slabEstimate =
-    msandUnits * (msandItem?.price ?? 4200) +
-    agg20Units * (agg20Item?.price ?? 3400);
-
   function sendWallQuote() {
-    const params = new URLSearchParams({
-      division: "BLOCKS",
-      item: `${totalBlocks} x Spyder ${blockInch}" Solid Blocks + ${mortarPSandUnits} Unit(s) P-Sand`,
-      qty: `${wallArea.toFixed(0)} sq.ft wall (${wastagePct}% margin)`,
-      estimate: String(Math.round(masonryEstimate)),
-    });
-    router.push(`/contact?${params.toString()}`);
+    onAdd([
+      { slug: `spyder-solid-block-${blockInch}-inch`, qty: totalBlocks },
+      { slug: "p-sand-plastering", qty: mortarPSandUnits },
+    ]);
   }
 
   function sendSlabQuote() {
-    const params = new URLSearchParams({
-      division: "CRUSHER",
-      item: `${msandUnits} Unit(s) M-Sand + ${agg20Units} Unit(s) 20mm Aggregate Chips`,
-      qty: `${wetCft.toFixed(0)} CFT concrete (~${tipperLoads} Tipper load(s))`,
-      estimate: String(Math.round(slabEstimate)),
-    });
-    router.push(`/contact?${params.toString()}`);
+    onAdd([
+      { slug: "m-sand-manufactured", qty: msandUnits },
+      { slug: "aggregate-20mm-chips", qty: agg20Units },
+    ]);
   }
 
   return (
@@ -176,14 +155,6 @@ export function VolumeCalculator({ items }: { items: CatalogItemDTO[] }) {
           </div>
 
           <div className="lg:col-span-5 rounded-xl bg-slate-900 text-white p-6 space-y-4">
-            <div className="flex items-baseline justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-mono text-slate-400 uppercase">
-                Estimated Material Cost
-              </span>
-              <span className="font-display text-2xl font-extrabold tabular-nums">
-                {formatINR(masonryEstimate)}
-              </span>
-            </div>
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="rounded-lg bg-slate-950/60 border border-slate-800 p-3">
                 <p className="font-display text-lg font-bold tabular-nums">
@@ -211,7 +182,7 @@ export function VolumeCalculator({ items }: { items: CatalogItemDTO[] }) {
               onClick={sendWallQuote}
               className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-white hover:bg-slate-100 text-slate-950 font-semibold py-2.5 px-4 text-sm transition-colors cursor-pointer"
             >
-              Send Block Calculation to Quote
+              Add to quotation
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -272,14 +243,6 @@ export function VolumeCalculator({ items }: { items: CatalogItemDTO[] }) {
           </div>
 
           <div className="lg:col-span-5 rounded-xl bg-slate-900 text-white p-6 space-y-4">
-            <div className="flex items-baseline justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-mono text-slate-400 uppercase">
-                Estimated Aggregate Cost
-              </span>
-              <span className="font-display text-2xl font-extrabold tabular-nums">
-                {formatINR(slabEstimate)}
-              </span>
-            </div>
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="rounded-lg bg-slate-950/60 border border-slate-800 p-3">
                 <p className="font-display text-lg font-bold tabular-nums">
@@ -306,7 +269,7 @@ export function VolumeCalculator({ items }: { items: CatalogItemDTO[] }) {
               onClick={sendSlabQuote}
               className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-white hover:bg-slate-100 text-slate-950 font-semibold py-2.5 px-4 text-sm transition-colors cursor-pointer"
             >
-              Send Aggregate Calculation to Quote
+              Add to quotation
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCatalogItems } from "@/lib/data";
+import { getPublicCatalog } from "@/lib/data";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
   const featured = searchParams.get("featured");
   const q = searchParams.get("q")?.trim().toLowerCase();
 
-  let items = await getCatalogItems(division);
+  let items = await getPublicCatalog(division);
 
   if (featured === "true") {
     items = items.filter((item) => item.featured);

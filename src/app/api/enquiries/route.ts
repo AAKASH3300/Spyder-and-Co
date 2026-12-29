@@ -16,12 +16,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const estimatedRaw = body.estimatedTotal;
-    const estimatedTotal =
-      typeof estimatedRaw === "number" && Number.isFinite(estimatedRaw)
-        ? estimatedRaw
-        : null;
-
     const enquiry = await prisma.enquiry.create({
       data: {
         name,
@@ -33,7 +27,6 @@ export async function POST(request: NextRequest) {
         quantity: body.quantity ? String(body.quantity).trim() : null,
         location: body.location ? String(body.location).trim() : null,
         message,
-        estimatedTotal,
         status: "NEW",
       },
     });

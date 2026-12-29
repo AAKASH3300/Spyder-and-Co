@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { DEFAULT_SITE_SETTINGS } from "@/lib/default-data";
 import { getAdminSession } from "@/lib/auth";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { SettingsManager } from "@/components/admin/SettingsManager";
@@ -12,7 +13,7 @@ async function SettingsContent() {
   }
 
   const rows = await prisma.siteSetting.findMany();
-  const map: Record<string, string> = {};
+  const map: Record<string, string> = { ...DEFAULT_SITE_SETTINGS };
   for (const r of rows) map[r.key] = r.value;
 
   return (

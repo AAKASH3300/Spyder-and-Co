@@ -21,6 +21,8 @@ import {
   type AvailabilityStatus,
 } from "@/lib/constants";
 
+export type PublicCatalogItem = Omit<CatalogItemDTO, "price">;
+
 export interface CatalogItemDTO {
   id: string;
   slug: string;
@@ -248,7 +250,7 @@ export function CatalogManager({
             Products, Materials &amp; Fleet Pricing
           </h1>
           <p className="text-sm text-slate-600">
-            Updates publish immediately to the live Rate Card &amp; Divisions pages.
+            Rates are private and prefill new quotations. Other details appear on the website.
           </p>
         </div>
         <button

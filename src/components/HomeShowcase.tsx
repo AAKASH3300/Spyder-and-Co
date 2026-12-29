@@ -12,14 +12,14 @@ import {
   Boxes,
   Bus,
   CheckCircle2,
-  Calculator,
   MapPin,
   Clock,
-  RotateCw,
   ShieldCheck,
 } from "lucide-react";
-import { TextReveal } from "@/components/motion/TextReveal";
 import { Reveal } from "@/components/motion/Reveal";
+import { GroupCompanies } from "@/components/GroupCompanies";
+import { TiltCard } from "@/components/motion/TiltCard";
+import { DivisionViewer } from "@/components/three/DivisionViewer";
 import { FleetPartners } from "@/components/FleetPartners";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ServingCorridor } from "@/components/ServingCorridor";
@@ -28,12 +28,13 @@ import {
   DIVISIONS,
   DIVISION_ORDER,
   AVAILABILITY_META,
-  formatINR,
+  getDesks,
+  telHref,
   parseSpecs,
   type DivisionKey,
   type AvailabilityStatus,
 } from "@/lib/constants";
-import type { CatalogItemDTO } from "@/components/admin/CatalogManager";
+import type { PublicCatalogItem } from "@/components/admin/CatalogManager";
 
 const DIVISION_TAB_LABELS: Record<DivisionKey, string> = {
   TRANSPORT: "Tippers",
@@ -55,134 +56,100 @@ export function HomeShowcase({
   items,
   settings,
 }: {
-  items: CatalogItemDTO[];
+  items: PublicCatalogItem[];
   settings: Record<string, string>;
 }) {
   const [activeDivision, setActiveDivision] = useState<DivisionKey>("TRANSPORT");
 
+  const busDesk = getDesks(settings).bus;
   const activeMeta = DIVISIONS[activeDivision];
   const activeItems = items.filter((i) => i.division === activeDivision);
   const featuredItems = items.filter((i) => i.featured).slice(0, 6);
 
-  function replayIntro() {
-    window.dispatchEvent(new CustomEvent("spyder:replay-intro"));
-  }
-
   return (
     <div className="overflow-x-hidden bg-white">
-      {/* EXECUTIVE HERO SECTION */}
-      <section className="bg-[#0B1120] text-white border-b border-slate-800 bg-blueprint-grid relative">
-        <div className="container-enterprise py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-7 space-y-6"
-            >
-              <div className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.2em] text-slate-300 border border-slate-700 bg-slate-900/80 px-3.5 py-1.5 rounded">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                Spyder &amp; Co • Est. Infrastructure &amp; Mobility Group
+      {/* HERO */}
+      <section className="relative bg-[#05070D] text-white bg-blueprint-grid">
+        <div className="container-enterprise py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="lg:col-span-6 space-y-7"
+          >
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-slate-200 backdrop-blur">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+              The Spyder &amp; Co Group • Udumalpet, Tamil Nadu
+            </p>
+
+            <h1 className="font-display text-5xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.02]">
+              Building, moving &amp;{" "}
+              <span className="bg-gradient-to-r from-amber-300 via-amber-500 to-orange-500 bg-clip-text text-transparent">
+                connecting
+              </span>{" "}
+              Tamil Nadu.
+            </h1>
+
+            <p className="text-lg text-slate-300 max-w-xl leading-relaxed">
+              Heavy fleet and earthmoving, our own crusher and solid blocks, and
+              Spyderzlink coaches between Udumalpet and Chennai.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-7 py-4 text-sm transition-colors shadow-[0_10px_40px_-10px_rgba(245,158,11,0.7)]"
+              >
+                Request a Quotation
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/companies"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 font-medium px-7 py-4 text-sm backdrop-blur transition-colors"
+              >
+                Our Companies
+              </Link>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="lg:col-span-6"
+          >
+            <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur-xl shadow-2xl">
+              <div className="rounded-2xl overflow-hidden">
+                <DivisionViewer division={activeDivision} />
               </div>
-
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.08]">
-                <TextReveal>Integrated Infrastructure, Heavy Fleet &amp; Regional Transit.</TextReveal>
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed font-normal">
-                From our <strong className="text-white font-semibold">own stone crusher unit</strong> and{" "}
-                <strong className="text-white font-semibold">Spyder Construction Solid Blocks</strong> to{" "}
-                <strong className="text-white font-semibold">Tata Prima, Captain &amp; BharatBenz tippers</strong>,{" "}
-                <strong className="text-white font-semibold">Volvo &amp; Hitachi 210 excavators</strong>, and{" "}
-                <strong className="text-white font-semibold">Spyderzlink Udumalpet ↔ Chennai</strong> luxury coaches.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  href="/pricing"
-                  className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-slate-100 text-slate-950 font-semibold px-6 py-3.5 text-sm transition-colors shadow-sm"
-                >
-                  View Rate Card &amp; Estimator
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-600 hover:border-slate-400 text-white font-medium px-6 py-3.5 text-sm transition-colors"
-                >
-                  Explore Fleet &amp; Materials
-                </Link>
-                <button
-                  onClick={replayIntro}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 hover:border-slate-600 px-3.5 py-3.5 text-xs font-mono text-slate-400 hover:text-white transition-colors cursor-pointer"
-                >
-                  <RotateCw className="w-3.5 h-3.5" />
-                  Intro
-                </button>
+              <div className="px-2 pt-4 pb-1">
+                <h2 className="font-display text-lg font-bold">{activeMeta.label}</h2>
+                <p className="text-xs text-slate-400">{activeMeta.tagline}</p>
               </div>
-            </motion.div>
-
-            {/* Right Blueprint Division Specification Deck */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1 }}
-              className="lg:col-span-5"
-            >
-              <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-5 shadow-2xl space-y-4">
-                <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 border-b border-slate-800 pb-3">
-                  <span>{activeMeta.code} • TECHNICAL OVERVIEW</span>
-                  <span className="text-emerald-400 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    ACTIVE OPERATIONS
-                  </span>
-                </div>
-
-                <div className="rounded-lg overflow-hidden border border-slate-800 bg-[#0B1120]">
-                  <Image
-                    src={activeMeta.defaultImage}
-                    alt={activeMeta.label}
-                    width={800}
-                    height={500}
-                    className="w-full aspect-[16/10] object-contain"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-amber-500">
-                    {activeMeta.tagline}
-                  </p>
-                  <h2 className="font-display text-lg font-bold text-white">
-                    {activeMeta.label}
-                  </h2>
-                </div>
-
-                <div className="grid grid-cols-5 gap-1.5 pt-1">
-                  {DIVISION_ORDER.map((key) => {
-                    const Icon = DIVISION_ICONS[key];
-                    const active = key === activeDivision;
-                    return (
-                      <button
-                        key={key}
-                        onClick={() => setActiveDivision(key)}
-                        className={`flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-lg text-[10px] font-medium transition-colors cursor-pointer border ${
-                          active
-                            ? "bg-white text-slate-950 border-white font-semibold"
-                            : "bg-slate-950/60 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
-                        <span className="truncate max-w-full">
-                          {DIVISION_TAB_LABELS[key]}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="flex gap-1.5 overflow-x-auto pt-3">
+                {DIVISION_ORDER.map((key) => {
+                  const Icon = DIVISION_ICONS[key];
+                  const active = key === activeDivision;
+                  return (
+                    <button
+                      key={key}
+                      onClick={() => setActiveDivision(key)}
+                      className={`flex-1 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2.5 text-xs font-medium cursor-pointer transition-colors ${
+                        active ? "bg-white text-slate-950" : "text-slate-400 hover:text-white hover:bg-white/10"
+                      }`}
+                    >
+                      <Icon className="w-4 h-4 shrink-0" />
+                      {DIVISION_TAB_LABELS[key]}
+                    </button>
+                  );
+                })}
               </div>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </div>
       </section>
+
+      <GroupCompanies />
 
       {/* INSTITUTIONAL METRICS STRIP */}
       <section className="border-b border-slate-200 bg-white">
@@ -301,11 +268,19 @@ export function HomeShowcase({
                     const firstSpecs = Object.entries(specs).slice(0, 2);
 
                     return (
-                      <div
+                      <TiltCard
                         key={item.id}
-                        className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between hover:border-slate-400 transition-colors"
+                        className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between hover:border-slate-400"
                       >
                         <div>
+                          {item.imageUrl?.startsWith("/images/fleet/") && (
+                            <div className="relative aspect-[16/9] mb-3 overflow-hidden rounded-md">
+                              <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
+                              <span className="absolute bottom-1.5 left-1.5 rounded bg-slate-950/70 px-1.5 py-0.5 text-[10px] text-white">
+                                Representative photo
+                              </span>
+                            </div>
+                          )}
                           <div className="flex items-center justify-between gap-2 mb-2.5">
                             <span className="text-[11px] font-mono text-slate-500">
                               {item.subCategory}
@@ -341,14 +316,7 @@ export function HomeShowcase({
                         </div>
 
                         <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                          <div>
-                            <span className="text-lg font-bold text-slate-950 tabular-nums">
-                              {formatINR(item.price)}
-                            </span>
-                            <span className="text-xs text-slate-500 ml-1">
-                              {item.unit}
-                            </span>
-                          </div>
+                          <span className="text-xs text-slate-500">{item.minOrder ? `Min: ${item.minOrder}` : item.unit}</span>
                           <Link
                             href={`/contact?division=${item.division}&item=${encodeURIComponent(
                               item.name
@@ -358,7 +326,7 @@ export function HomeShowcase({
                             Request Quote
                           </Link>
                         </div>
-                      </div>
+                      </TiltCard>
                     );
                   })}
                 </div>
@@ -414,6 +382,12 @@ export function HomeShowcase({
                     Reserve Seats / Charter
                     <ArrowRight className="w-4 h-4" />
                   </Link>
+                  <a
+                    href={telHref(busDesk.phone)}
+                    className="inline-flex items-center gap-2 rounded-lg border border-slate-600 text-white hover:bg-slate-800 font-medium px-5 py-3 text-sm transition-colors"
+                  >
+                    Call {busDesk.phone}
+                  </a>
                   {settings.busBookingUrl && (
                     <a
                       href={settings.busBookingUrl}
@@ -447,28 +421,21 @@ export function HomeShowcase({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-700 font-semibold">
-                Published Rate Schedule
+                Popular Requests
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 mt-1.5">
-                Standard Materials &amp; Fleet Pricing
+                Featured Materials &amp; Fleet
               </h2>
             </div>
-            <Link
-              href="/pricing#estimator"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white hover:border-slate-900 text-slate-900 font-semibold px-4 py-2.5 text-sm transition-colors shadow-sm"
-            >
-              <Calculator className="w-4 h-4 text-amber-700" />
-              Open Project Cost Estimator
-            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {featuredItems.map((item) => {
               const div = DIVISIONS[item.division as DivisionKey];
               return (
-                <div
+                <TiltCard
                   key={item.id}
-                  className="rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-slate-400 transition-colors shadow-sm"
+                  className="rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-slate-400 shadow-sm"
                 >
                   <div>
                     <span
@@ -487,22 +454,15 @@ export function HomeShowcase({
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <div>
-                      <span className="text-2xl font-bold text-slate-950 tabular-nums">
-                        {formatINR(item.price)}
-                      </span>
-                      <span className="text-xs text-slate-500 ml-1.5">
-                        {item.unit}
-                      </span>
-                    </div>
+                    <span className="text-xs text-slate-500">{item.minOrder ? `Min: ${item.minOrder}` : item.unit}</span>
                     <Link
-                      href={`/pricing?division=${item.division}`}
+                      href={`/contact?division=${item.division}&item=${encodeURIComponent(item.name)}`}
                       className="text-xs font-semibold text-slate-900 hover:text-amber-700 inline-flex items-center gap-1"
                     >
-                      Estimate <ArrowRight className="w-3.5 h-3.5" />
+                      Request Quote <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
-                </div>
+                </TiltCard>
               );
             })}
           </div>

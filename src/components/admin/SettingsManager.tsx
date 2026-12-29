@@ -8,6 +8,8 @@ const FIELD_DEFS = [
   { key: "tagline", label: "Brand Tagline" },
   { key: "phone", label: "Primary Phone" },
   { key: "whatsapp", label: "WhatsApp Number (digits with country code)" },
+  { key: "busPhone", label: "Spyderzlink Phone" },
+  { key: "materialsPhone", label: "Construction Blocks & Materials Phone" },
   { key: "email", label: "Official Email" },
   { key: "headOfficeAddress", label: "Head Office Address" },
   { key: "crusherAddress", label: "Crusher Unit Address" },

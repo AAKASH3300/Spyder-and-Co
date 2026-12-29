@@ -94,21 +94,15 @@ async function AboutContent() {
               Ready to source materials, hire machinery, or book Spyderzlink?
             </h2>
             <p className="text-sm text-slate-300">
-              Review our published rate card and project cost estimator, or contact our Udumalpet operations desk directly.
+              Send us your requirement and our Udumalpet operations desk will quote at current rates.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
-              href="/pricing"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-slate-100 text-slate-950 font-semibold px-5 py-3 text-sm"
             >
-              View Rate Card <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-600 hover:border-slate-400 text-white font-medium px-5 py-3 text-sm"
-            >
-              Contact Desk
+              Request a Quotation <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

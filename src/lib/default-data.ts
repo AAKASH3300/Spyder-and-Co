@@ -18,7 +18,7 @@ export const DEFAULT_CATALOG_ITEMS = [
       Body: "Rock-Body / Scoop Tipper",
       BestFor: "Long-haul aggregates & quarry transport",
     }),
-    imageUrl: "/images/tipper-fleet.svg",
+    imageUrl: "/images/fleet/tata-prima-tipper.jpg",
     sortOrder: 1,
   },
   {
@@ -39,7 +39,7 @@ export const DEFAULT_CATALOG_ITEMS = [
       Suspension: "Heavy Bogie Suspension",
       BestFor: "M-Sand, P-Sand & bulk aggregate delivery",
     }),
-    imageUrl: "/images/tipper-fleet.svg",
+    imageUrl: "/images/fleet/ashok-leyland-captain-tipper.jpg",
     sortOrder: 2,
   },
   {
@@ -60,7 +60,7 @@ export const DEFAULT_CATALOG_ITEMS = [
       Braking: "ABS + Exhaust Brake",
       BestFor: "Continuous quarry & highway contracts",
     }),
-    imageUrl: "/images/tipper-fleet.svg",
+    imageUrl: "/images/fleet/bharatbenz-tipper.jpg",
     sortOrder: 3,
   },
   {
@@ -104,7 +104,7 @@ export const DEFAULT_CATALOG_ITEMS = [
       Class: "210 Heavy Class",
       Operator: "Experienced Operator Included",
     }),
-    imageUrl: "/images/excavator-fleet.svg",
+    imageUrl: "/images/fleet/volvo-ec210-excavator.jpg",
     sortOrder: 5,
   },
   {
@@ -125,7 +125,7 @@ export const DEFAULT_CATALOG_ITEMS = [
       Hydraulics: "TRIAS High-Speed System",
       Attachments: "Bucket & Breaker Ready",
     }),
-    imageUrl: "/images/excavator-fleet.svg",
+    imageUrl: "/images/fleet/hitachi-210-excavator.jpg",
     sortOrder: 6,
   },
   {
@@ -146,7 +146,7 @@ export const DEFAULT_CATALOG_ITEMS = [
       Class: "140 Mid-Size",
       BestFor: "Plots, utility trenches & site grading",
     }),
-    imageUrl: "/images/excavator-fleet.svg",
+    imageUrl: "/images/fleet/jcb-js-140-excavator.jpg",
     sortOrder: 7,
   },
   {
@@ -167,7 +167,7 @@ export const DEFAULT_CATALOG_ITEMS = [
       Boom: "Reinforced Heavy Boom",
       BestFor: "Bulk earthwork & quarry loading",
     }),
-    imageUrl: "/images/excavator-fleet.svg",
+    imageUrl: "/images/fleet/hyundai-210-excavator.jpg",
     sortOrder: 8,
   },
 
@@ -412,8 +412,10 @@ export const DEFAULT_CATALOG_ITEMS = [
 export const DEFAULT_SITE_SETTINGS: Record<string, string> = {
   companyName: "Spyder & Co",
   tagline: "Built to Move. Engineered to Build.",
-  phone: "+91 98765 43210",
-  whatsapp: "919876543210",
+  phone: "+91 94984 11866",
+  whatsapp: "919498411866",
+  busPhone: "+91 97099 98888",
+  materialsPhone: "+91 63696 89567",
   email: "info@spyderco.in",
   headOfficeAddress:
     "Pollachi Main Road, Udumalpet, Tiruppur District, Tamil Nadu 642126",

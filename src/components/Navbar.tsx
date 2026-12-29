@@ -7,22 +7,18 @@ import {
   Menu,
   X,
   PhoneCall,
-  Mail,
-  RotateCw,
-  Shield,
-  MapPin,
   ChevronDown,
   ArrowRight,
-  Calculator,
+  FileText,
 } from "lucide-react";
 import { MagneticAction } from "@/components/motion/MagneticAction";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Group" },
+  { href: "/companies", label: "Our Companies" },
   { href: "/services", label: "Divisions & Fleet", hasMega: true },
   { href: "/projects", label: "Projects" },
-  { href: "/pricing", label: "Rate Card & Estimator" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -60,12 +56,9 @@ const MEGA_GROUPS = [
 ];
 
 export function Navbar({
-  phone = "+91 98765 43210",
-  email = "info@spyderco.in",
+  phone = "+91 94984 11866",
 }: {
   phone?: string;
-  email?: string;
-  announcement?: string;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -102,10 +95,6 @@ export function Navbar({
     };
   }, [pathname, open, megaOpen]);
 
-  function replayIntro() {
-    window.dispatchEvent(new CustomEvent("spyder:replay-intro"));
-  }
-
   return (
     <header
       ref={headerRef}
@@ -115,51 +104,8 @@ export function Navbar({
         hidden && !open && !megaOpen ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      {/* Executive Utility Bar */}
-      <div className="bg-slate-900 text-slate-300 text-xs border-b border-slate-800">
-        <div className="container-enterprise h-9 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6 truncate">
-            <span className="inline-flex items-center gap-1.5 text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-              Udumalpet • Chennai Operations
-            </span>
-            <a
-              href={`tel:${phone.replace(/\s+/g, "")}`}
-              className="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition-colors"
-            >
-              <PhoneCall className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-              {phone}
-            </a>
-            <a
-              href={`mailto:${email}`}
-              className="hidden md:inline-flex items-center gap-1.5 hover:text-white transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-              {email}
-            </a>
-          </div>
-          <div className="flex items-center gap-5 shrink-0">
-            <button
-              onClick={replayIntro}
-              className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400 hover:text-white transition-colors cursor-pointer"
-              title="Replay S-P-Y-D-E-R Intro"
-            >
-              <RotateCw className="w-3 h-3" />
-              Intro
-            </button>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-300 hover:text-white transition-colors"
-            >
-              <Shield className="w-3 h-3 text-amber-500" />
-              Admin Portal
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Main Navigation Bar (3-column balanced alignment) */}
-      <div className="container-enterprise h-16 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-6">
+      <div className="container-enterprise h-18 flex xl:grid xl:grid-cols-[1fr_auto_1fr] items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-3 group shrink-0 w-max">
           <div className="w-9 h-9 rounded-lg bg-slate-900 text-white font-display font-extrabold text-base flex items-center justify-center border border-slate-800 group-hover:bg-amber-700 transition-colors">
             S
@@ -169,12 +115,12 @@ export function Navbar({
               SPYDER &amp; CO
             </span>
             <span className="text-[10px] font-mono text-slate-500 tracking-widest uppercase mt-1 block leading-none">
-              Infrastructure &amp; Mobility
+              Group of Companies
             </span>
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center h-full gap-1">
+        <nav className="hidden xl:flex items-center h-full gap-1">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href;
             return (
@@ -207,6 +153,14 @@ export function Navbar({
         </nav>
 
         <div className="flex items-center justify-end gap-3 shrink-0">
+          <a
+            href={`tel:${phone.replace(/\s+/g, "")}`}
+            aria-label={`Call ${phone}`}
+            className="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-slate-800 hover:text-amber-700 whitespace-nowrap"
+          >
+            <PhoneCall className="w-4 h-4 text-amber-600" />
+            {phone}
+          </a>
           <span className="hidden sm:inline-flex quote-action-ring">
             <MagneticAction
               href="/contact"
@@ -219,7 +173,7 @@ export function Navbar({
           <button
             onClick={() => setOpen(!open)}
             aria-label="Toggle Menu"
-            className="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
+            className="xl:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -228,7 +182,7 @@ export function Navbar({
 
       {/* Desktop Architectural Mega-Menu */}
       {megaOpen && (
-        <div className="hidden lg:block absolute inset-x-0 top-full bg-white border-b border-slate-200 shadow-2xl fade-rise">
+        <div className="hidden xl:block absolute inset-x-0 top-full bg-white border-b border-slate-200 shadow-2xl fade-rise">
           <div className="container-enterprise py-8 grid grid-cols-12 gap-8 items-start">
             <div className="col-span-9 grid grid-cols-3 gap-8">
               {MEGA_GROUPS.map((group) => (
@@ -260,20 +214,20 @@ export function Navbar({
 
             <div className="col-span-3 rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-3">
               <div className="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center">
-                <Calculator className="w-4 h-4 text-amber-400" />
+                <FileText className="w-4 h-4 text-amber-400" />
               </div>
               <h3 className="font-display font-bold text-slate-950 text-base">
-                Material &amp; Fleet Estimator
+                Need a Price?
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Calculate M-Sand, P-Sand, 20mm/40mm chips, solid blocks, and machinery costs instantly.
+                Tell us your material or machine, quantity and site. We send a quotation at current rates.
               </p>
               <Link
-                href="/pricing#estimator"
+                href="/contact"
                 onClick={() => setMegaOpen(false)}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-950 hover:text-amber-700"
               >
-                Open Estimator <ArrowRight className="w-3.5 h-3.5" />
+                Request a Quotation <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
@@ -282,7 +236,7 @@ export function Navbar({
 
       {/* Mobile Drawer */}
       {open && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-4 sm:px-8 py-4 space-y-1.5">
+        <div className="xl:hidden border-t border-slate-200 bg-white px-4 sm:px-8 py-4 space-y-1.5">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href;
             return (
@@ -301,13 +255,6 @@ export function Navbar({
             );
           })}
           <div className="pt-3 border-t border-slate-200 flex gap-2">
-            <Link
-              href="/admin"
-              onClick={() => setOpen(false)}
-              className="flex-1 text-center rounded-lg border border-slate-200 py-2.5 text-xs font-medium text-slate-700"
-            >
-              Admin Portal
-            </Link>
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
