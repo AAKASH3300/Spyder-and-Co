@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, Shield } from "lucide-react";
+import { getDesks, telHref } from "@/lib/constants";
+import { ReplayIntro } from "@/components/ReplayIntro";
+import { COMPANIES } from "@/lib/companies";
 
 export function Footer({
   settings,
 }: {
   settings: Record<string, string>;
 }) {
-  const phone = settings.phone || "+91 98765 43210";
+  const desks = Object.values(getDesks(settings));
   const email = settings.email || "info@spyderco.in";
   const headOffice =
     settings.headOfficeAddress ||
@@ -17,7 +20,7 @@ export function Footer({
 
   return (
     <footer className="border-t border-slate-800 bg-slate-950 text-slate-300 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="container-enterprise py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-white text-slate-950 font-display font-extrabold text-base flex items-center justify-center">
@@ -39,34 +42,16 @@ export function Footer({
 
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">
-            Business Divisions
+            Our Companies
           </h3>
-          <ul className="space-y-2.5 text-sm text-slate-400">
-            <li>
-              <Link href="/services?division=TRANSPORT" className="hover:text-white transition-colors">
-                Heavy Tipper Fleet
-              </Link>
-            </li>
-            <li>
-              <Link href="/services?division=EXCAVATOR" className="hover:text-white transition-colors">
-                Excavators &amp; Earthmoving
-              </Link>
-            </li>
-            <li>
-              <Link href="/services?division=CRUSHER" className="hover:text-white transition-colors">
-                Crusher Unit &amp; Aggregates
-              </Link>
-            </li>
-            <li>
-              <Link href="/services?division=BLOCKS" className="hover:text-white transition-colors">
-                Spyder Construction Blocks
-              </Link>
-            </li>
-            <li>
-              <Link href="/services?division=BUS" className="hover:text-white transition-colors">
-                Spyderzlink (Udumalpet ↔ Chennai)
-              </Link>
-            </li>
+<ul className="space-y-2.5 text-sm text-slate-400">
+            {COMPANIES.map((company) => (
+              <li key={company.slug}>
+                <Link href={`/companies/${company.slug}`} className="hover:text-white transition-colors">
+                  {company.name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -81,13 +66,8 @@ export function Footer({
               </Link>
             </li>
             <li>
-              <Link href="/pricing" className="hover:text-white transition-colors">
-                Live Rate Card
-              </Link>
-            </li>
-            <li>
-              <Link href="/pricing#estimator" className="hover:text-white transition-colors">
-                Material Cost Estimator
+              <Link href="/projects" className="hover:text-white transition-colors">
+                Project Case Studies
               </Link>
             </li>
             <li>
@@ -108,10 +88,17 @@ export function Footer({
           <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">
             Operations &amp; Crusher Desk
           </h3>
-          <p className="flex items-start gap-2.5">
-            <Phone className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-            <span className="text-slate-200">{phone}</span>
-          </p>
+          {desks.map((desk) => (
+            <p key={desk.label} className="flex items-start gap-2.5">
+              <Phone className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+              <span>
+                <span className="block text-xs text-slate-500">{desk.label}</span>
+                <a href={telHref(desk.phone)} className="text-slate-200 hover:text-white">
+                  {desk.phone}
+                </a>
+              </span>
+            </p>
+          ))}
           <p className="flex items-start gap-2.5">
             <Mail className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
             <span>{email}</span>
@@ -124,9 +111,13 @@ export function Footer({
         </div>
       </div>
 
-      <div className="border-t border-slate-900 py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div className="border-t border-slate-900 py-5 container-enterprise flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <p>© 2026 Spyder &amp; Co. All rights reserved.</p>
-        <p>Udumalpet • Chennai • Tamil Nadu Infrastructure &amp; Mobility</p>
+        <p>
+          Udumalpet • Chennai • Tamil Nadu •{" "}
+          <Link href="/credits" className="underline hover:text-white">Photo credits</Link>{" "}
+          • <ReplayIntro />
+        </p>
       </div>
     </footer>
   );

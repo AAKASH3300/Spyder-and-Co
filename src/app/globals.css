@@ -10,7 +10,10 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --font-display: var(--font-manrope);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-mono: var(--font-inter);
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
 }
 
 html {
@@ -30,14 +33,166 @@ h1, h2, h3, h4, .font-display {
 
 .bg-blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 40px 40px;
+    radial-gradient(60% 70% at 85% 10%, rgba(245, 158, 11, 0.18), transparent 70%),
+    radial-gradient(55% 65% at 5% 95%, rgba(56, 189, 248, 0.14), transparent 70%);
 }
 
 .bg-light-grid {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-image: radial-gradient(60% 90% at 90% 0%, rgba(245, 158, 11, 0.09), transparent 70%);
+}
+
+/* Shown only when the pre-paint script asks for it */
+.intro-overlay {
+  display: none;
+}
+html[data-intro="play"] .intro-overlay {
+  display: flex;
+}
+
+.container-enterprise {
+  width: 100%;
+  max-width: 1520px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-enterprise {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-enterprise {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* Motion & Orbit CTA Tokens (adapted from reference architecture) */
+@keyframes line-reveal {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes quote-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reveal-mask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.reveal-line {
+  display: block;
+  animation: line-reveal 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+.fade-rise {
+  animation: fade-rise 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+[data-reveal="in"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.quote-action-ring {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 2px;
+  border-radius: 999px;
+}
+
+.quote-action-ring::before,
+.quote-action-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.quote-action-ring::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 275deg,
+    #b45309 320deg,
+    transparent 355deg 360deg
+  );
+  animation: quote-orbit-spin 2.8s linear infinite;
+  transition: opacity 300ms ease;
+}
+
+.quote-action-ring::after {
+  background: #b45309;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.quote-action-ring:hover::after,
+.quote-action-ring:focus-within::after {
+  opacity: 1;
+}
+
+.quote-action-ring:hover::before,
+.quote-action-ring:focus-within::before {
+  opacity: 0;
+}
+
+.magnetic-action {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-line,
+  .fade-rise,
+  .quote-action-ring::before {
+    animation: none !important;
+  }
+  [data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
 }

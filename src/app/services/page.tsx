@@ -1,7 +1,8 @@
 import { Suspense } from "react";
-import { getCatalogItems, getSiteSettings } from "@/lib/data";
+import { getPublicCatalog, getSiteSettings } from "@/lib/data";
 import { PublicShell } from "@/components/PublicShell";
 import { ServicesExplorer } from "@/components/ServicesExplorer";
+import { FleetComparison } from "@/components/FleetComparison";
 
 async function ServicesContent({
   searchParams,
@@ -10,7 +11,7 @@ async function ServicesContent({
 }) {
   const [{ division }, items, settings] = await Promise.all([
     searchParams,
-    getCatalogItems(),
+    getPublicCatalog(),
     getSiteSettings(),
   ]);
 
@@ -20,7 +21,6 @@ async function ServicesContent({
     name: item.name,
     division: item.division,
     subCategory: item.subCategory,
-    price: item.price,
     unit: item.unit,
     minOrder: item.minOrder,
     availability: item.availability,
@@ -34,7 +34,7 @@ async function ServicesContent({
   return (
     <PublicShell settings={settings}>
       <section className="py-14 border-b border-slate-200 bg-slate-50 bg-light-grid">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-enterprise">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-700 font-semibold">
             Spyder &amp; Co Portfolio
           </p>
@@ -47,8 +47,9 @@ async function ServicesContent({
         </div>
       </section>
 
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="py-12 container-enterprise bg-white space-y-14">
         <ServicesExplorer items={serialized} initialDivision={division} />
+        <FleetComparison items={serialized} />
       </section>
     </PublicShell>
   );

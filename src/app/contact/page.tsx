@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import { Phone, Mail, MapPin, Bus, Mountain } from "lucide-react";
 import { getSiteSettings } from "@/lib/data";
+import { getDesks, telHref } from "@/lib/constants";
 import { PublicShell } from "@/components/PublicShell";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { LocationMaps } from "@/components/LocationMaps";
 
 async function ContactContent({
   searchParams,
@@ -11,7 +13,7 @@ async function ContactContent({
     division?: string;
     item?: string;
     qty?: string;
-    estimate?: string;
+    location?: string;
   }>;
 }) {
   const [params, settings] = await Promise.all([
@@ -19,12 +21,10 @@ async function ContactContent({
     getSiteSettings(),
   ]);
 
-  const estimateNum = params.estimate ? Number(params.estimate) : undefined;
-
   return (
     <PublicShell settings={settings}>
       <section className="py-14 border-b border-slate-200 bg-slate-50 bg-light-grid">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-enterprise">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-700 font-semibold">
             Dispatch &amp; Customer Desk
           </p>
@@ -37,19 +37,24 @@ async function ContactContent({
         </div>
       </section>
 
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white">
+      <section className="py-12 container-enterprise grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white">
         <div className="lg:col-span-5 space-y-5">
           <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm">
             <h2 className="font-display text-lg font-bold text-slate-950">
               Head Office &amp; Dispatch
             </h2>
             <div className="space-y-3 text-sm text-slate-600">
-              <p className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-amber-700 shrink-0 mt-1" />
-                <span className="font-medium text-slate-900">
-                  {settings.phone || "+91 98765 43210"}
-                </span>
-              </p>
+              {Object.values(getDesks(settings)).map((desk) => (
+                <p key={desk.label} className="flex items-start gap-3">
+                  <Phone className="w-4 h-4 text-amber-700 shrink-0 mt-1" />
+                  <span>
+                    <span className="block text-xs text-slate-500">{desk.label}</span>
+                    <a href={telHref(desk.phone)} className="font-medium text-slate-900 hover:text-amber-700">
+                      {desk.phone}
+                    </a>
+                  </span>
+                </p>
+              ))}
               <p className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-amber-700 shrink-0 mt-1" />
                 <span>{settings.email || "info@spyderco.in"}</span>
@@ -89,6 +94,8 @@ async function ContactContent({
               {settings.busDepartureChennai || "09:00 PM Daily"}
             </p>
           </div>
+
+          <LocationMaps />
         </div>
 
         <div className="lg:col-span-7">
@@ -96,13 +103,8 @@ async function ContactContent({
             initialDivision={params.division}
             initialItem={params.item}
             initialQty={params.qty}
-            initialEstimate={
-              estimateNum && Number.isFinite(estimateNum)
-                ? estimateNum
-                : undefined
-            }
-            whatsappNumber={settings.whatsapp}
-            phone={settings.phone}
+            initialLocation={params.location}
+            settings={settings}
           />
         </div>
       </section>
@@ -117,7 +119,7 @@ export default function ContactPage({
     division?: string;
     item?: string;
     qty?: string;
-    estimate?: string;
+    location?: string;
   }>;
 }) {
   return (

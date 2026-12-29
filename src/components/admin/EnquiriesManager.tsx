@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Trash2, Phone, Mail, MapPin, Check } from "lucide-react";
 import { DIVISIONS, formatINR, type DivisionKey, type EnquiryStatus } from "@/lib/constants";
 
@@ -159,6 +160,12 @@ export function EnquiriesManager({
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
+                    <Link
+                      href={`/admin/quotes?enquiry=${enq.id}`}
+                      className="rounded-lg bg-slate-900 text-white px-3 py-1.5 text-xs font-semibold"
+                    >
+                      Create quote
+                    </Link>
                     <select
                       value={enq.status}
                       onChange={(e) =>

@@ -129,3 +129,44 @@ export function parseSpecs(specsRaw: string): Record<string, string> {
   }
   return {};
 }
+
+export interface Desk {
+  label: string;
+  phone: string;
+  whatsapp: string;
+}
+
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/\s+/g, "")}`;
+}
+
+export function getDesks(settings: Record<string, string>) {
+  const main = settings.phone || "+91 94984 11866";
+  const materials = settings.materialsPhone || "+91 63696 89567";
+  const bus = settings.busPhone || "+91 97099 98888";
+  const digits = (value: string) => value.replace(/\D/g, "");
+
+  return {
+    main: {
+      label: "Spyder & Co",
+      phone: main,
+      whatsapp: digits(settings.whatsapp || main),
+    },
+    materials: {
+      label: "Construction Blocks & Materials",
+      phone: materials,
+      whatsapp: digits(materials),
+    },
+    bus: { label: "Spyderzlink", phone: bus, whatsapp: digits(bus) },
+  } satisfies Record<string, Desk>;
+}
+
+export function deskForDivision(
+  settings: Record<string, string>,
+  division: string
+): Desk {
+  const desks = getDesks(settings);
+  if (division === "BUS") return desks.bus;
+  if (division === "CRUSHER" || division === "BLOCKS") return desks.materials;
+  return desks.main;
+}

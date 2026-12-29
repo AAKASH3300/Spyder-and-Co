@@ -9,18 +9,17 @@ import {
   DIVISIONS,
   DIVISION_ORDER,
   AVAILABILITY_META,
-  formatINR,
   parseSpecs,
   type DivisionKey,
   type AvailabilityStatus,
 } from "@/lib/constants";
-import type { CatalogItemDTO } from "@/components/admin/CatalogManager";
+import type { PublicCatalogItem } from "@/components/admin/CatalogManager";
 
 export function ServicesExplorer({
   items,
   initialDivision = "ALL",
 }: {
-  items: CatalogItemDTO[];
+  items: PublicCatalogItem[];
   initialDivision?: string;
 }) {
   const [division, setDivision] = useState<string>(
@@ -88,7 +87,7 @@ export function ServicesExplorer({
             alt={DIVISIONS[division as DivisionKey].label}
             width={800}
             height={500}
-            className="w-full md:w-64 h-36 object-cover rounded-lg border border-slate-200 bg-[#0B1120] shrink-0"
+            className="w-full md:w-72 aspect-[16/10] object-contain rounded-lg border border-slate-200 bg-[#0B1120] shrink-0"
           />
           <div className="space-y-1.5">
             <p className="text-xs font-mono uppercase tracking-wider text-amber-700 font-semibold">
@@ -127,7 +126,7 @@ export function ServicesExplorer({
                 className="rounded-xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between hover:border-slate-400 transition-colors shadow-sm"
               >
                 <div>
-                  <div className="relative h-44 bg-[#0B1120] border-b border-slate-200 overflow-hidden">
+                  <div className="relative aspect-[16/10] bg-[#0B1120] border-b border-slate-200 overflow-hidden">
                     <Image
                       src={
                         item.imageUrl ||
@@ -137,8 +136,13 @@ export function ServicesExplorer({
                       alt={item.name}
                       width={800}
                       height={500}
-                      className="w-full h-full object-cover"
+                      className={`w-full h-full ${item.imageUrl?.startsWith("/images/fleet/") ? "object-cover" : "object-contain"}`}
                     />
+                    {item.imageUrl?.startsWith("/images/fleet/") && (
+                      <span className="absolute bottom-2 left-2 rounded bg-slate-950/70 px-2 py-0.5 text-[10px] text-white">
+                        Representative photo
+                      </span>
+                    )}
                     <div className="absolute top-3 right-3">
                       <span
                         className={`inline-flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-1 rounded border shadow-sm ${avail.badgeClass}`}
@@ -193,14 +197,9 @@ export function ServicesExplorer({
                 </div>
 
                 <div className="px-5 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-xl font-bold text-slate-950 tabular-nums">
-                      {formatINR(item.price)}
-                    </p>
-                    <p className="text-[11px] text-slate-500">
-                      {item.unit} {item.minOrder ? `• Min: ${item.minOrder}` : ""}
-                    </p>
-                  </div>
+                  <p className="text-[11px] text-slate-500">
+                    {item.minOrder ? `Min: ${item.minOrder}` : item.unit}
+                  </p>
                   <Link
                     href={`/contact?division=${item.division}&item=${encodeURIComponent(
                       item.name

@@ -1,175 +1,137 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { RotateCw, ArrowRight } from "lucide-react";
+import { INTRO_KEY, REPLAY_EVENT } from "@/lib/intro";
 
-const LETTERS = ["S", "P", "Y", "D", "E", "R"];
-const SESSION_KEY = "spyder_intro_seen";
-
+/** Cinematic brand opening. Plays once per visit, then hands over to the page. */
 export function SpyderPreloader() {
-  const [phase, setPhase] = useState<"hidden" | "ready" | "spinning">("hidden");
-  const [lettersDone, setLettersDone] = useState(false);
+  // Rendered by the server so the page never flashes first; CSS hides it on repeat visits
+  const [open, setOpen] = useState(true);
+  const [run, setRun] = useState(0);
+  const [title, setTitle] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [is3d, setIs3d] = useState(false);
+  const hostRef = useRef<HTMLDivElement>(null);
+
+  function close() {
+    sessionStorage.setItem(INTRO_KEY, "1");
+    document.documentElement.dataset.intro = "seen";
+    setOpen(false);
+  }
 
   useEffect(() => {
-    const seen = sessionStorage.getItem(SESSION_KEY);
-    if (!seen) {
-      const startTimer = setTimeout(() => setPhase("ready"), 0);
-      const doneTimer = setTimeout(() => setLettersDone(true), 1200);
-      return () => {
-        clearTimeout(startTimer);
-        clearTimeout(doneTimer);
+    if (!open) return;
+    let cancelled = false;
+    let scene: { dispose: () => void } | null = null;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const later = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
+
+    if (sessionStorage.getItem(INTRO_KEY)) {
+      later(0, () => setOpen(false));
+    } else {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Never trap the visitor if 3D is slow or unsupported
+      later(still ? 1500 : 9000, close);
+      const fallback = () => {
+        later(600, () => setTitle(true));
+        later(2400, close);
       };
+      import("@/lib/three/intro-scene")
+        .then(async ({ mountIntro }) => {
+          if (cancelled || !hostRef.current) return;
+          scene = await mountIntro(
+            hostRef.current,
+            {
+              onTitle: () => setTitle(true),
+              onExit: () => setLeaving(true),
+              onDone: close,
+            },
+            () => cancelled
+          );
+          if (cancelled) scene?.dispose();
+          else if (scene) setIs3d(true);
+          else fallback();
+        })
+        .catch(fallback);
     }
-  }, []);
+
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      cancelled = true;
+      scene?.dispose();
+      timers.forEach(clearTimeout);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, run]);
 
   useEffect(() => {
-    function handleReplay() {
-      sessionStorage.removeItem(SESSION_KEY);
-      setLettersDone(false);
-      setPhase("ready");
-      setTimeout(() => setLettersDone(true), 1200);
+    function replay() {
+      sessionStorage.removeItem(INTRO_KEY);
+      document.documentElement.dataset.intro = "play";
+      setTitle(false);
+      setLeaving(false);
+      setIs3d(false);
+      setRun((n) => n + 1);
+      setOpen(true);
     }
-    window.addEventListener("spyder:replay-intro", handleReplay);
-    return () => window.removeEventListener("spyder:replay-intro", handleReplay);
+    window.addEventListener(REPLAY_EVENT, replay);
+    return () => window.removeEventListener(REPLAY_EVENT, replay);
   }, []);
-
-  function triggerSpinEnter() {
-    if (phase !== "ready") return;
-    setPhase("spinning");
-    sessionStorage.setItem(SESSION_KEY, "1");
-    setTimeout(() => {
-      setPhase("hidden");
-    }, 900);
-  }
-
-  function skipIntro() {
-    sessionStorage.setItem(SESSION_KEY, "1");
-    setPhase("hidden");
-  }
 
   return (
     <AnimatePresence>
-      {phase !== "hidden" && (
+      {open && (
         <motion.div
-          key="spyder-preloader"
-          initial={{ opacity: 1 }}
+          key="spyder-intro"
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] bg-[#070B14] flex flex-col items-center justify-center overflow-hidden select-none"
+          transition={{ duration: 0.6 }}
+          className="intro-overlay fixed inset-0 z-[100] bg-black items-center justify-center overflow-hidden select-none"
         >
-          {/* Architectural blueprint grid */}
-          <div className="absolute inset-0 bg-blueprint-grid opacity-70 pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(30,41,59,0.5)_0%,_rgba(7,11,20,0.96)_68%)] pointer-events-none" />
+          <div ref={hostRef} aria-hidden="true" className="absolute inset-0" />
 
-          {/* Top corporate bar */}
-          <div className="absolute top-6 inset-x-6 sm:inset-x-10 flex items-center justify-between z-20 text-[11px] font-mono tracking-widest uppercase text-slate-400">
-            <span>SPYDER &amp; CO — INFRASTRUCTURE &amp; MOBILITY</span>
-            <button
-              onClick={skipIntro}
-              className="text-slate-300 hover:text-white transition-colors px-3 py-1.5 rounded border border-slate-800 hover:border-slate-600 cursor-pointer"
-            >
-              Skip Intro
-            </button>
-          </div>
-
-          {/* Precision geometric compass ring */}
-          <motion.div
-            animate={
-              phase === "spinning"
-                ? { rotate: 540, scale: 2.6, opacity: 0 }
-                : { rotate: 360, scale: 1, opacity: 1 }
+          <p
+            className={
+              is3d
+                ? "sr-only"
+                : "font-display text-6xl sm:text-8xl font-extrabold tracking-[0.12em] text-white"
             }
-            transition={
-              phase === "spinning"
-                ? { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
-                : { duration: 36, repeat: Infinity, ease: "linear" }
-            }
-            className="absolute w-[310px] h-[310px] sm:w-[480px] sm:h-[480px] rounded-full border border-slate-800 pointer-events-none flex items-center justify-center"
           >
-            <div className="w-[84%] h-[84%] rounded-full border border-dashed border-slate-700/60" />
-            <div className="absolute top-0 w-px h-3 bg-amber-600/80" />
-            <div className="absolute bottom-0 w-px h-3 bg-amber-600/80" />
+            SPYDER
+          </p>
+
+          <motion.div
+            initial={false}
+            animate={{ opacity: title && !leaving ? 1 : 0 }}
+            transition={{ duration: 0.45 }}
+            className="absolute inset-x-0 top-[64%] flex flex-col items-center gap-3 px-4"
+          >
+            <motion.span
+              animate={{ scaleX: title ? 1 : 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="h-[3px] w-56 sm:w-96 bg-gradient-to-r from-transparent via-amber-500 to-transparent"
+            />
+            <p className="text-center text-sm sm:text-lg font-semibold uppercase tracking-[0.5em] text-white">
+              Group of Companies
+            </p>
           </motion.div>
 
-          {/* Center interactive spin emblem */}
+          {/* Light burst as the camera passes through the letters */}
           <motion.div
-            onClick={triggerSpinEnter}
-            animate={
-              phase === "spinning"
-                ? { rotate: 360, scale: 1.35, opacity: 0 }
-                : { rotate: 0, scale: 1, opacity: 1 }
-            }
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex flex-col items-center cursor-pointer px-4 group"
+            initial={false}
+            animate={{ opacity: leaving ? [0, 0.85, 0] : 0 }}
+            transition={{ duration: 0.9, times: [0, 0.7, 1] }}
+            className="pointer-events-none absolute inset-0 bg-amber-50"
+          />
+
+          <button
+            type="button"
+            onClick={close}
+            className="absolute bottom-6 right-6 text-xs uppercase tracking-widest text-slate-400 hover:text-white cursor-pointer"
           >
-            {/* Sequential S - P - Y - D - E - R Monolith Reveal */}
-            <div className="flex items-center gap-2 sm:gap-4 border-y border-slate-800 py-5 px-4 sm:px-8 bg-[#0B1120]/70 backdrop-blur-md">
-              {LETTERS.map((letter, index) => (
-                <motion.div
-                  key={letter + index}
-                  initial={{ opacity: 0, y: 28, rotateX: -75 }}
-                  animate={
-                    phase === "spinning"
-                      ? {
-                          opacity: 0,
-                          rotateY: 360,
-                          y: -20,
-                          scale: 1.15,
-                        }
-                      : { opacity: 1, y: 0, rotateX: 0 }
-                  }
-                  transition={
-                    phase === "spinning"
-                      ? { duration: 0.65, delay: index * 0.035, ease: "easeInOut" }
-                      : {
-                          duration: 0.5,
-                          delay: 0.13 * index,
-                          ease: [0.22, 1, 0.36, 1],
-                        }
-                  }
-                  className="w-10 sm:w-14 md:w-16 flex flex-col items-center"
-                >
-                  <span className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
-                    {letter}
-                  </span>
-                  <span className="w-4 h-px bg-amber-600/70 mt-2" />
-                </motion.div>
-              ))}
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9, duration: 0.45 }}
-              className="mt-5 text-center"
-            >
-              <p className="text-xs sm:text-sm uppercase tracking-[0.42em] text-slate-300 font-semibold">
-                SPYDER &amp; CO
-              </p>
-              <p className="text-xs text-slate-400 mt-2 tracking-wide">
-                Heavy Logistics • Earthmoving • Stone Crusher • Solid Blocks • Spyderzlink
-              </p>
-            </motion.div>
-
-            <motion.button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                triggerSpinEnter();
-              }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: lettersDone ? 1 : 0.4 }}
-              transition={{ delay: 1.0, duration: 0.4 }}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="mt-9 inline-flex items-center gap-3 rounded-lg bg-white hover:bg-slate-100 text-slate-950 font-semibold px-7 py-3.5 text-sm shadow-xl transition-all cursor-pointer"
-            >
-              <RotateCw className="w-4 h-4 text-amber-700 group-hover:rotate-180 transition-transform duration-500" />
-              <span>Enter Corporate Portal</span>
-              <ArrowRight className="w-4 h-4" />
-            </motion.button>
-          </motion.div>
+            Skip
+          </button>
         </motion.div>
       )}
     </AnimatePresence>

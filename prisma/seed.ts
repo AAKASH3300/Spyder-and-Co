@@ -2,19 +2,22 @@ import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import {
   DEFAULT_CATALOG_ITEMS,
+  DEFAULT_PROJECTS,
   DEFAULT_SITE_SETTINGS,
 } from "../src/lib/default-data";
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const adminEmail = process.env.ADMIN_SEED_EMAIL ?? "admin@spyderco.in";
+  const adminEmail = (process.env.ADMIN_SEED_EMAIL ?? "admin@spyderco.in")
+    .trim()
+    .toLowerCase();
   const adminPassword = process.env.ADMIN_SEED_PASSWORD ?? "SpyderAdmin@2026";
   const passwordHash = await bcrypt.hash(adminPassword, 10);
 
   await prisma.adminUser.upsert({
     where: { email: adminEmail },
-    update: { passwordHash, name: "Spyder Admin" },
+    update: {},
     create: {
       email: adminEmail,
       name: "Spyder Admin",
@@ -26,7 +29,7 @@ async function main() {
   for (const item of DEFAULT_CATALOG_ITEMS) {
     await prisma.catalogItem.upsert({
       where: { slug: item.slug },
-      update: item,
+      update: {},
       create: item,
     });
   }
@@ -34,8 +37,39 @@ async function main() {
   for (const [key, value] of Object.entries(DEFAULT_SITE_SETTINGS)) {
     await prisma.siteSetting.upsert({
       where: { key },
-      update: { value },
+      update: {},
       create: { key, value },
+    });
+  }
+
+  // Replace the placeholder numbers shipped earlier; admin edits are kept
+  for (const [key, placeholder] of [
+    ["phone", "+91 98765 43210"],
+    ["whatsapp", "919876543210"],
+  ]) {
+    await prisma.siteSetting.updateMany({
+      where: { key, value: placeholder },
+      data: { value: DEFAULT_SITE_SETTINGS[key] },
+    });
+  }
+
+  // Swap the old line drawings for vehicle photos; uploaded photos are kept
+  for (const item of DEFAULT_CATALOG_ITEMS) {
+    if (!item.imageUrl?.startsWith("/images/fleet/")) continue;
+    await prisma.catalogItem.updateMany({
+      where: {
+        slug: item.slug,
+        OR: [{ imageUrl: null }, { imageUrl: { endsWith: ".svg" } }],
+      },
+      data: { imageUrl: item.imageUrl },
+    });
+  }
+
+  for (const project of DEFAULT_PROJECTS) {
+    await prisma.projectCaseStudy.upsert({
+      where: { slug: project.slug },
+      update: {},
+      create: project,
     });
   }
 

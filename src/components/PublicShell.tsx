@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SpyderPreloader } from "@/components/SpyderPreloader";
+import { SpyderAdvisor } from "@/components/SpyderAdvisor";
 
 export function PublicShell({
   children,
@@ -14,9 +15,10 @@ export function PublicShell({
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
       {includePreloader && <SpyderPreloader />}
-      <Navbar phone={settings.phone} email={settings.email} />
+      <Navbar phone={settings.phone} />
       <main className="flex-1">{children}</main>
       <Footer settings={settings} />
+      <SpyderAdvisor />
     </div>
   );
 }

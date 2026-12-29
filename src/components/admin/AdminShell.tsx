@@ -5,8 +5,10 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Package,
+  FolderKanban,
   MessageSquare,
   Settings,
+  FileText,
   LogOut,
   ExternalLink,
   Shield,
@@ -15,7 +17,9 @@ import {
 const NAV_ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/products", label: "Products & Pricing", icon: Package },
+  { href: "/admin/projects", label: "Projects & Photos", icon: FolderKanban },
   { href: "/admin/enquiries", label: "Enquiries Inbox", icon: MessageSquare },
+  { href: "/admin/quotes", label: "Quotations", icon: FileText },
   { href: "/admin/settings", label: "Site & Bus Settings", icon: Settings },
 ];
 
